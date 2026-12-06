@@ -8,34 +8,35 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
 body{background:#000;color:white;min-height:100vh}
-.cover{max-width:420px;margin:auto;min-height:100vh;display:flex;flex-direction:column;padding:0 0 20px;background:#0b0b1e;color:white}
-.cover-img{width:100%;height:280px;object-fit:cover;border-radius:0 0 35px 35px}
-.cover-content{padding:20px;text-align:center;margin-top:-50px}
-.avatar{width:95px;height:95px;border-radius:30px;margin:auto;overflow:hidden;border:4px solid #0b0b1e;box-shadow:0 10px 30px rgba(0,229,255,.6)}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.logo{font-size:46px;font-weight:900;margin-top:10px}
-.logo span{background:linear-gradient(90deg,#00e5ff,#a100ff,#ff00c8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.subtitle{color:#bdbddb;margin:8px 0 18px;font-size:14px;line-height:1.5}
-.btn{width:100%;padding:17px;border-radius:50px;border:none;font-weight:900;font-size:17px;margin-top:16px;cursor:pointer;background:linear-gradient(90deg,#a100ff,#ff00c8);color:white}
-.foot{font-size:11px;color:#777;margin-top:16px}
+.cover{max-width:420px;margin:auto;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#1a1a1e;cursor:pointer}
+.cover-img{width:100%;max-width:420px;height:auto;object-fit:contain;display:block}
 #app{display:none;height:100vh;flex-direction:column;background:#000;color:white}
-#msgs{flex:1;overflow:auto;padding:16px 14px;background:#000}
-.centerMsg{max-width:700px;margin:auto}
-.msgRow{display:flex;gap:10px;padding:12px 0}
+#msgs{flex:1;overflow:auto;padding:16px 14px;background:#000;display:flex;align-items:center;justify-content:center}
+.centerMsg{max-width:700px;margin:auto;width:100%;text-align:center}
+.msgRow{display:flex;gap:10px;padding:12px 0;text-align:left}
 .msgRow.me{justify-content:flex-end}
 .bubble{line-height:1.6;font-size:15.5px;white-space:pre-wrap;word-break:break-word;background:#1a1a1a;padding:12px 16px;border-radius:18px;max-width:85%;color:white}
 .msgRow.me .bubble{background:#2a2a2a;color:white}
 .bubble img,.bubble video{width:100%;max-width:440px;border-radius:12px;margin-top:8px}
 .aiAvatar{width:32px;height:32px;border-radius:50%;object-fit:cover;flex-shrink:0}
-.welcome{text-align:center;padding:30px 10px 10px}
-.welcome img{width:64px;height:64px;border-radius:50%;object-fit:cover}
-.welcome h1{font-size:22px;margin:12px 0 8px;color:white}
-.welcome p{color:#888;font-size:14px}
-.sugList{max-width:700px;margin:20px auto 0;padding:0 14px;display:flex;flex-direction:column;gap:2px}
-.sugBtn{display:flex;align-items:center;gap:14px;padding:13px 10px;border-radius:12px;cursor:pointer;font-size:16px;color:white;background:transparent;border:none;text-align:left;width:100%}
+.homeHead{width:260px;max-width:70vw;height:auto;display:block;margin:auto}
+.sugList{max-width:700px;margin:0 auto;padding:10px 14px 6px;display:flex;flex-direction:column;gap:4px;background:#000}
+.sugBtn{display:flex;align-items:center;gap:12px;padding:12px 10px;border-radius:12px;cursor:pointer;font-size:16px;color:white;background:transparent;border:none;text-align:left;width:100%;white-space:nowrap;overflow:hidden}
 .sugBtn:hover{background:#1a1a1a}
-.sugBtn span{font-size:19px;width:26px;text-align:center}
+.sugBtn .ico{font-size:19px;flex-shrink:0;width:28px;text-align:center}
+.sugBtn .txt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sugBtn.active{background:#1a1a1a}
+/* GALERIE COMME DANS LA VIDÉO */
+.galHead{display:none;max-width:700px;margin:0 auto;padding:12px 14px 4px;align-items:center;justify-content:space-between;background:#000}
+.galHead.show{display:flex}
+.galHead b{font-size:16px}
+.galHead button{background:none;border:none;color:white;font-size:18px;cursor:pointer}
+.gallery{display:none;max-width:700px;margin:0 auto;padding:6px 14px 10px;grid-template-columns:1fr 1fr;gap:10px;background:#000;max-height:380px;overflow:auto}
+.gallery.show{display:grid}
+.gCard{border-radius:16px;overflow:hidden;cursor:pointer;position:relative;min-height:150px;background:#222;display:flex;align-items:flex-end}
+.gCard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gCard .gLabel{position:relative;z-index:2;padding:10px;width:100%;font-size:13px;font-weight:700;line-height:1.3;background:linear-gradient(transparent,rgba(0,0,0,.85));text-shadow:0 1px 4px rgba(0,0,0,.9)}
+.gCard.active{outline:3px solid #a100ff}
 .inputArea{padding:8px 12px 18px;background:#000;position:relative}
 .searchBar{background:#2b2b2b;border-radius:999px;padding:6px 6px 6px 6px;display:flex;align-items:center;gap:4px;max-width:700px;margin:auto;position:relative}
 .plusBtn{width:38px;height:38px;border-radius:50%;background:transparent;border:none;font-size:26px;cursor:pointer;flex-shrink:0;color:white;line-height:1}
@@ -47,9 +48,9 @@ body{background:#000;color:white;min-height:100vh}
 .searchBar.hasText .voiceBtn{display:none}
 .plusMenu{display:none;position:absolute;bottom:70px;left:12px;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:18px;padding:8px;min-width:260px;z-index:50;box-shadow:0 10px 40px rgba(0,0,0,.7)}
 .plusMenu.open{display:block}
-.plusItem{display:flex;align-items:center;gap:14px;padding:13px 12px;border-radius:12px;cursor:pointer;font-size:16px;color:white}
+.plusItem{display:flex;align-items:center;gap:14px;padding:13px 12px;border-radius:12px;cursor:pointer;font-size:16px;color:white;white-space:nowrap}
 .plusItem:hover{background:#2a2a2a}
-.plusItem span{font-size:19px;width:26px;text-align:center}
+.plusItem span{font-size:19px;width:26px;text-align:center;flex-shrink:0}
 .plusItem small{display:block;font-size:12px;color:#888}
 .typing{padding:0 16px 8px;color:#888;font-size:13px;font-style:italic;max-width:700px;margin:auto}
 .videoBtn{background:linear-gradient(90deg,#a100ff,#ff00c8);color:white;border:none;padding:12px;border-radius:20px;font-weight:800;cursor:pointer;margin-top:10px;width:100%}
@@ -58,31 +59,25 @@ body{background:#000;color:white;min-height:100vh}
 </style>
 </head>
 <body>
-<div id="login" class="cover">
+<div id="login" class="cover" onclick="entrer()">
 <img class="cover-img" src="cover.jpg">
-<div class="cover-content">
-<div class="avatar"><img src="cover.jpg"></div>
-<div class="logo">Djewel <span>AI</span></div>
-<p class="subtitle">Ton assistant intelligent du Mali 🇲🇱</p>
-<button class="btn" onclick="entrer()">🚀 Entrer dans Djewel AI</button>
-<p class="foot">Gratuit pour toujours<br>Djewel AI • Gaoussou Drot © 2026</p>
-</div>
 </div>
 <div id="app">
 <div id="msgs"><div class="centerMsg" id="welcomeBox"></div></div>
 <div id="typing" class="typing" style="display:none">Djewel écrit...</div>
 <div class="sugList" id="sugList">
-<button class="sugBtn" id="btnLearn" onclick="chooseSug('learn')">🎓 <span>Apprendre quelque chose</span></button>
-<button class="sugBtn" id="btnImage" onclick="chooseSug('image')">🖼️ <span>Créer une image</span></button>
-<button class="sugBtn" id="btnWrite" onclick="chooseSug('write')">✏️ <span>Écrire ou modifier</span></button>
-<button class="sugBtn" id="btnWeb" onclick="chooseSug('web')">🌐 <span>Rechercher sur le Web</span></button>
+<button class="sugBtn" id="btnLearn" onclick="chooseSug('learn')"><span class="ico">🎓</span><span class="txt">Apprendre quelque chose</span></button>
+<button class="sugBtn" id="btnImage" onclick="chooseSug('image')"><span class="ico">🖼️</span><span class="txt">Créer une image</span></button>
+<button class="sugBtn" id="btnWrite" onclick="chooseSug('write')"><span class="ico">✏️</span><span class="txt">Écrire ou modifier</span></button>
+<button class="sugBtn" id="btnWeb" onclick="chooseSug('web')"><span class="ico">🌐</span><span class="txt">Rechercher sur le Web</span></button>
 </div>
-<!-- BARRE V28 - SANS MICRO -->
+<!-- GALERIE TENDANCE COMME DANS LA VIDÉO -->
+<div class="galHead" id="galHead"><b>Tendance</b><button onclick="closeGallery()">✕</button></div>
+<div class="gallery" id="gallery"></div>
 <div class="inputArea">
 <div class="searchBar" id="searchBar">
 <button class="plusBtn" onclick="togglePlus(event)">+</button>
 <input id="q" placeholder="Demander à Djewel" oninput="onType(this)">
-<!-- PAS DE MICRO ICI - JUSTE VOCAL BLEU -->
 <button class="voiceBtn" onclick="startVoice()">🔊</button>
 <button class="sendBtn" onclick="send()">↑</button>
 <div class="plusMenu" id="plusMenu">
@@ -97,13 +92,34 @@ body{background:#000;color:white;min-height:100vh}
 </div>
 <div class="overlay" id="overlay" onclick="closePlus()"></div>
 <input type="file" id="cam" accept="image/*" capture="environment" style="display:none" onchange="handlePhoto(this)">
-<input type="file" id="gallery" accept="image/*" style="display:none" onchange="handlePhoto(this)">
+<input type="file" id="galleryInput" accept="image/*" style="display:none" onchange="handlePhoto(this)">
 <input type="file" id="files" accept=".pdf,.doc,.docx,.txt,image/*" style="display:none" onchange="handleFile(this)">
 <canvas id="vcanvas" width="540" height="960" style="display:none"></canvas>
 </div>
 <script>
 let msgs=document.getElementById('msgs');
-let chats=JSON.parse(localStorage.getItem('djewel_chats')||'[]');let currentId=null;let lastVideoTopic="";let isBusy=false;let lastPhotoText="";let deepMode=false;let pluginOn=false;let sugMode="";
+let chats=JSON.parse(localStorage.getItem('djewel_chats')||'[]');let currentId=null;let lastVideoTopic="";let isBusy=false;let lastPhotoText="";let deepMode=false;let pluginOn=false;let sugMode="";let selectedEffect="Original";
+let STYLES=[
+["Stickers","cute stickers, kawaii, white background, sticker style"],["Photosynthèse en schéma","educational diagram, photosynthesis, labeled, science poster"],["Carte de la Rome antique","antique map, old parchment, ancient Rome"],["Chronologie de la guerre de Sécession","timeline infographic, history poster"],["Schéma de la cellule végétale","biology diagram, plant cell, labeled"],["Coin lecture cosy pour ma chambre","cozy reading corner, warm room, interior"],["Stickers de l'été","summer stickers, beach, fun"],["Affiche de groupe punk vintage","vintage punk poster, band"],["Créer une caricature","caricature, funny face, exaggerated"],["Anime","anime style, manga, japanese animation"],["Sous l'eau","underwater, ocean, fish, blue"],["Summer list","summer checklist, aesthetic, pastel"],["Collection de pins","enamel pins collection, cute pins"],["Style manuscrit","handwritten manuscript style, sketch"],["Design d'intérieur","interior design, modern living room"],["Mode disco","disco style, glitter, 70s"],["Design d'app","app design, UI, mobile interface"],["Avatar 3D","3D avatar, pixar style"],["Dessins d'icônes","icon set, minimal icons"],["Corriger l'éclairage","portrait, perfect lighting, studio"],["Portrait studio","studio portrait, professional photo"],["Stickers chibi","chibi stickers, cute anime"],["Vue en coupe","cutaway view, technical, cross section"],["Guide maquillage","makeup guide, beauty tutorial"],["Amélioration des photos","photo enhancement, high quality"],["Mini-moi","mini me, tiny version, cute"],["Envie d'ailleurs","travel dream, wanderlust"],["Gribouillage","doodle, sketch, hand drawn"],["Affiche de dessin technique","technical drawing poster, blueprint"],["Analyse colorimétrique","color analysis, palette"],["Flash nocturne","night flash photo, party"],["BD","comic book, BD style"],["BD anime","anime comic, manga panels"],["Journal imaginaire","imaginary newspaper, vintage newspaper"],["Affiche infographique","infographic poster, data"],["Optimisez votre bureau","desk setup, workspace, cozy"],["Pellicule","film photography, analog, grain"],["Carte de tarot","tarot card, mystical"],["Dessin","pencil drawing, sketch"],["Fond d'écran hyperréaliste","hyperrealistic wallpaper, 8K"],["Jeu 8-bit","8-bit pixel game, retro"],["Figurine de football","football figurine, toy, collectible"],["Paysage","beautiful landscape, nature"],["Statue","marble statue, sculpture"],["Chiromancie","palm reading, hand diagram"],["Cartoon","cartoon style, colorful"],["Néon","neon lights, cyberpunk"],["Aquarelle","watercolor painting"],["Cinématique","cinematic, movie style"],["Pastel","pastel colors, soft"]
+];
+function buildGallery(){
+let g=document.getElementById('gallery');g.innerHTML='';
+STYLES.forEach((s,i)=>{
+let name=s[0],prompt=s[1];
+let imgUrl="https://image.pollinations.ai/prompt/"+encodeURIComponent(prompt)+"?width=400&height=500&seed="+(100+i)+"&nologo=true";
+let d=document.createElement('div');d.className='gCard';d.onclick=()=>pickStyle(name,prompt,d);
+d.innerHTML='<img loading="lazy" src="'+imgUrl+'"><div class="gLabel">'+name+'</div>';
+g.appendChild(d);
+});
+}
+function pickStyle(name,prompt,el){
+selectedEffect=name+" : "+prompt;
+document.querySelectorAll('.gCard').forEach(c=>c.classList.remove('active'));el.classList.add('active');
+document.getElementById('q').placeholder="Décris ton image... Style : "+name;
+document.getElementById('q').focus();
+document.getElementById('q').value="";
+}
+function closeGallery(){document.getElementById('gallery').classList.remove('show');document.getElementById('galHead').classList.remove('show');}
 let DIRECT="RÈGLE NUMÉRO 1 : NE POSE JAMAIS DE QUESTION. Réponds DIRECTEMENT avec la bonne réponse. Ne dis JAMAIS 'Écris-moi...', 'Envoie-moi...', 'Dis-moi...', 'Tu veux quoi ?'. Donne la réponse complète tout de suite, avec explication simple. ";
 let modes={
 discuter:{sys:DIRECT+"Tu es Djewel AI, ami du Mali. Français simple. Réponses claires et complètes, directes. Question : "},
@@ -117,16 +133,17 @@ function onType(inp){ document.getElementById('searchBar').classList.toggle('has
 function chooseSug(type){
 sugMode=type;
 ['Learn','Image','Write','Web'].forEach(n=>{document.getElementById('btn'+n).classList.remove('active');});
-if(type==='learn'){document.getElementById('btnLearn').classList.add('active');document.getElementById('q').placeholder='Que veux-tu apprendre ?';addAIRaw("🎓 APPRENDRE QUELQUE CHOSE activé\n\nÉcris ce que tu veux apprendre en bas, je t'explique direct, simple, avec un exemple du Mali."); }
-if(type==='image'){document.getElementById('btnImage').classList.add('active');document.getElementById('q').placeholder='Décris ton image...';addAIRaw("🖼️ CRÉER UNE IMAGE activé\n\nÉcris en bas ce que tu veux comme image, je te donne la description complète + l'image."); }
-if(type==='write'){document.getElementById('btnWrite').classList.add('active');document.getElementById('q').placeholder='Que veux-tu écrire ?';addAIRaw("✏️ ÉCRIRE OU MODIFIER activé\n\nÉcris ton texte ou ton sujet en bas, je l'écris ou je le corrige direct."); }
-if(type==='web'){document.getElementById('btnWeb').classList.add('active');document.getElementById('q').placeholder='Que veux-tu rechercher ?';addAIRaw("🌐 RECHERCHER SUR LE WEB activé\n\nÉcris ta recherche en bas, je te donne la réponse vraie et complète direct."); }
+closeGallery();
+if(type==='learn'){document.getElementById('btnLearn').classList.add('active');document.getElementById('q').placeholder='Que veux-tu apprendre ?';}
+if(type==='image'){document.getElementById('btnImage').classList.add('active');document.getElementById('q').placeholder='🖼️ Créer une image... Choisis un style en haut';document.getElementById('gallery').classList.add('show');document.getElementById('galHead').classList.add('show');buildGallery();}
+if(type==='write'){document.getElementById('btnWrite').classList.add('active');document.getElementById('q').placeholder='Que veux-tu écrire ?';}
+if(type==='web'){document.getElementById('btnWeb').classList.add('active');document.getElementById('q').placeholder='Que veux-tu rechercher ?';}
 document.getElementById('q').focus();
 }
 function togglePlus(e){ e.stopPropagation(); let m=document.getElementById('plusMenu'); let o=document.getElementById('overlay'); let open=!m.classList.contains('open'); m.classList.toggle('open',open); o.classList.toggle('open',open); }
 function closePlus(){ document.getElementById('plusMenu').classList.remove('open'); document.getElementById('overlay').classList.remove('open'); }
 function openCamera(){ closePlus(); document.getElementById('cam').click(); }
-function openPhotos(){ closePlus(); document.getElementById('gallery').click(); }
+function openPhotos(){ closePlus(); document.getElementById('galleryInput').click(); }
 function openFiles(){ closePlus(); document.getElementById('files').click(); }
 function togglePlugin(){ pluginOn=!pluginOn; document.getElementById('pluginCheck').innerText=pluginOn?'✓':''; closePlus(); addAIRaw(pluginOn?"🔌 Plugins ACTIVÉS":"🔌 Plugins désactivés."); }
 function toggleDeep(){ deepMode=!deepMode; document.getElementById('deepCheck').innerText=deepMode?'✓':''; closePlus(); addAIRaw(deepMode?"🧠 Réflexion approfondie ACTIVÉE":"🧠 Réflexion approfondie désactivée."); }
@@ -148,14 +165,19 @@ return "Voici ma réponse directe pour : '"+v+"'\n\n✅ J'ai bien compris.";
 function isOffline(){ return !navigator.onLine; }
 function entrer(){document.getElementById('login').style.display='none';document.getElementById('app').style.display='flex';if(chats.length===0) newChat();else{currentId=chats[0].id;openChat(currentId);} }
 function showWelcome(){
-document.getElementById('welcomeBox').innerHTML='<div class="welcome"><img src="cover.jpg"><h1>Salut, je suis Djewel AI 💎</h1><p>Choisis en bas, puis écris, je réponds direct !</p></div>';
+document.getElementById('welcomeBox').innerHTML='<img class="homeHead" src="cover.jpg">';
 }
 function newChat(){let id=Date.now();currentId=id;chats.unshift({id:id,title:"Nouvelle discussion",msgs:[]});save();msgs.innerHTML='<div class="centerMsg" id="welcomeBox"></div>';showWelcome();}
-function displayOnly(t,isMe){let w=document.getElementById('welcomeBox');if(w) w.remove();if(isMe) msgs.innerHTML+='<div class="centerMsg"><div class="msgRow me"><div class="bubble">'+t.replace(/</g,'&lt;')+'</div></div></div>';else msgs.innerHTML+='<div class="centerMsg"><div class="msgRow"><img class="aiAvatar" src="cover.jpg"><div class="bubble">'+t.replace(/</g,'&lt;')+'</div></div></div>';msgs.scrollTop=msgs.scrollHeight;}
-function openChat(id){currentId=id;let c=chats.find(x=>x.id===id);if(!c) return;msgs.innerHTML='';if(c.msgs.length===0){msgs.innerHTML='<div class="centerMsg" id="welcomeBox"></div>';showWelcome();}else{c.msgs.forEach(m=>{displayOnly(m.text, m.type==='me')});}}
+function displayOnly(t,isMe){let w=document.getElementById('welcomeBox');if(w) w.remove();msgs.style.alignItems='flex-start';msgs.style.justifyContent='flex-start';if(isMe) msgs.innerHTML+='<div class="centerMsg"><div class="msgRow me"><div class="bubble">'+t.replace(/</g,'&lt;')+'</div></div></div>';else msgs.innerHTML+='<div class="centerMsg"><div class="msgRow"><img class="aiAvatar" src="cover.jpg"><div class="bubble">'+t.replace(/</g,'&lt;')+'</div></div></div>';msgs.scrollTop=msgs.scrollHeight;}
+function openChat(id){currentId=id;let c=chats.find(x=>x.id===id);if(!c) return;msgs.innerHTML='';msgs.style.alignItems='center';msgs.style.justifyContent='center';if(c.msgs.length===0){msgs.innerHTML='<div class="centerMsg" id="welcomeBox"></div>';showWelcome();}else{msgs.style.alignItems='flex-start';msgs.style.justifyContent='flex-start';c.msgs.forEach(m=>{displayOnly(m.text, m.type==='me')});}}
 function save(){localStorage.setItem('djewel_chats',JSON.stringify(chats))}
 function addMeRaw(t){let c=chats.find(x=>x.id===currentId);if(c) c.msgs.push({type:'me',text:t});displayOnly(t,true);save();}
-function addAIRaw(t){let c=chats.find(x=>x.id===currentId);if(c){c.msgs.push({type:'ai',text:t});if(c.msgs.length===2) c.title=t.slice(0,30);}let extra='';if(t.includes('🎬')){extra='<br><button class="videoBtn" onclick="makeVideo()">🎬 CRÉER LA VIDÉO MAINTENANT</button>';}let w=document.getElementById('welcomeBox');if(w) w.remove();msgs.innerHTML+='<div class="centerMsg"><div class="msgRow"><img class="aiAvatar" src="cover.jpg"><div class="bubble">'+t.replace(/</g,'&lt;')+extra+'</div></div></div>';msgs.scrollTop=msgs.scrollHeight;save();}
+function addAIRaw(t){let c=chats.find(x=>x.id===currentId);if(c){c.msgs.push({type:'ai',text:t});if(c.msgs.length===2) c.title=t.slice(0,30);}let extra='';if(t.includes('🎬')){extra='<br><button class="videoBtn" onclick="makeVideo()">🎬 CRÉER LA VIDÉO MAINTENANT</button>';}let w=document.getElementById('welcomeBox');if(w) w.remove();msgs.style.alignItems='flex-start';msgs.style.justifyContent='flex-start';msgs.innerHTML+='<div class="centerMsg"><div class="msgRow"><img class="aiAvatar" src="cover.jpg"><div class="bubble">'+t.replace(/</g,'&lt;')+extra+'</div></div></div>';msgs.scrollTop=msgs.scrollHeight;save();}
+function addImageMsg(text,imgUrl){
+let c=chats.find(x=>x.id===currentId);if(c) c.msgs.push({type:'ai',text:text});
+let w=document.getElementById('welcomeBox');if(w) w.remove();msgs.style.alignItems='flex-start';msgs.style.justifyContent='flex-start';
+msgs.innerHTML+='<div class="centerMsg"><div class="msgRow"><img class="aiAvatar" src="cover.jpg"><div class="bubble">'+text.replace(/</g,'&lt;')+'<br><img src="'+imgUrl+'"><br><a href="'+imgUrl+'" download="djewel-image.jpg" style="color:#a100ff;font-weight:800">⬇️ Télécharger l’image</a></div></div></div>';msgs.scrollTop=msgs.scrollHeight;save();
+}
 function handleFile(input){
 let f=input.files[0];if(!f) return;
 addMeRaw("📎 Fichier : "+f.name);
@@ -210,14 +232,20 @@ img.onerror=()=>{addAIRaw("📴 Sans connexion, je ne peux pas créer l'image de
 }
 async function send(){
 let v=document.getElementById('q').value.trim();if(!v) return;if(isBusy){addAIRaw("⏳ J'arrive...");return;}if(!currentId) newChat();addMeRaw(v);document.getElementById('q').value='';onType(document.getElementById('q'));let low=v.toLowerCase();lastVideoTopic=v;closePlus();
-document.getElementById('sugList').style.display='none';
+document.getElementById('sugList').style.display='none';closeGallery();
+if(sugMode==='image'){
+isBusy=true;document.getElementById('typing').style.display='block';document.getElementById('typing').innerText="🎨 Je crée ton image : "+selectedEffect+"...";
+let fullPrompt=v+", "+selectedEffect+", high quality, detailed, beautiful";
+let imgUrl="https://image.pollinations.ai/prompt/"+encodeURIComponent(fullPrompt)+"?width=1024&height=1024&seed="+Math.floor(Math.random()*100000)+"&nologo=true";
+let testImg=new Image();testImg.onload=()=>{document.getElementById('typing').style.display='none';isBusy=false;addImageMsg("🖼️ Ton image est prête !\n\n✨ Style : "+selectedEffect+"\n📌 Prompt : "+v,imgUrl);};testImg.onerror=()=>{document.getElementById('typing').style.display='none';isBusy=false;addAIRaw("🖼️ Ton image : "+v+"\n✨ Style : "+selectedEffect+"\n\nRéessaie, la connexion est faible.");};testImg.src=imgUrl;return;
+}
 if(low.includes("corrige")||low.includes("c'est l'exercice")){
 if(lastPhotoText){autoCorrect();return;}
 }
 let m=tryMath(v);if(m){addAIRaw(m);return;}
 if(isOffline()){addAIRaw(offlineAnswer(v));return;}
 isBusy=true;document.getElementById('typing').style.display='block';document.getElementById('typing').innerText=deepMode?"🧠 Djewel réfléchit profondément...":"Djewel écrit...";
-let prompt = sugMode==='learn' ? modes['etudes'].sys+v : sugMode==='image' ? modes['image'].sys+v : sugMode==='write' ? modes['write'].sys+v : sugMode==='web' ? modes['web'].sys+v : (low.includes("vidéo")||low.includes("video")||low.includes("tiktok") ? modes['video'].sys+v : modes['discuter'].sys+v);
+let prompt = sugMode==='learn' ? modes['etudes'].sys+v : sugMode==='write' ? modes['write'].sys+v : sugMode==='web' ? modes['web'].sys+v : (low.includes("vidéo")||low.includes("video")||low.includes("tiktok") ? modes['video'].sys+v : modes['discuter'].sys+v);
 if(deepMode) prompt = "Réfléchis profondément, vérifie chaque étape, donne la meilleure réponse très détaillée et très juste, sans poser de question. " + prompt;
 if(pluginOn) prompt = "Utilise tes plugins : vidéos, images, recherche. " + prompt;
 if(lastPhotoText) prompt += " | Exercice sur photo : "+lastPhotoText+" | Donne la correction directe.";
