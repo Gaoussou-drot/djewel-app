@@ -3,17 +3,69 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Djewel</title>
+<title>Djewel AI</title>
 <style>
-body{font-family:sans-serif;text-align:center;padding:50px;background:#111;color:white}
-h1{font-size:40px}
-p{font-size:20px}
-button{background:gold;color:black;border:none;padding:15px 30px;font-size:18px;border-radius:10px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#05001a;color:white;min-height:100vh;text-align:center;padding:20px}
+.logo{font-size:58px;font-weight:900;margin-top:30px}
+.logo span{background:linear-gradient(90deg,#c44dff,#00c6ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.slogan{font-style:italic;font-size:18px;opacity:.9;margin-top:5px}
+.sous{font-size:22px;font-weight:bold;margin:25px 0}
+.btn{display:flex;align-items:center;justify-content:space-between;background:white;color:black;padding:15px 18px;border-radius:30px;margin:10px auto;max-width:360px;font-size:17px;font-weight:bold;border:none;width:100%;cursor:pointer}
+.btn2{background:#0a0a2e;color:white;border:1px solid #555}
+.btn3{background:linear-gradient(90deg,#c44dff,#5b2bff);color:white}
+.btn4{background:linear-gradient(90deg,#00c6ff,#0077ff);color:white}
+.small{font-size:12px;opacity:.8;margin-top:20px;line-height:1.6}
+.badge{display:inline-block;border:1px solid #c44dff;padding:8px 18px;border-radius:20px;margin-top:15px;font-size:13px}
+#chat{display:none;text-align:left;max-width:600px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 0}
+#msgs{height:60vh;overflow:auto;padding:10px 0}
+.msg{padding:12px 15px;border-radius:15px;margin:10px 0;max-width:85%}
+.me{background:#5b2bff;margin-left:auto}
+.ai{background:#1a1a3a}
+.input{display:flex;gap:8px;position:fixed;bottom:10px;left:10px;right:10px;max-width:600px;margin:auto}
+input{flex:1;padding:14px;border-radius:25px;border:none;outline:none}
+.send{background:#c44dff;color:white;border:none;padding:0 20px;border-radius:25px;font-size:20px}
+.sug{background:#22224a;padding:10px;border-radius:15px;margin:5px 0;font-size:14px}
 </style>
 </head>
 <body>
-<h1>💎 DJEWEL 💎</h1>
-<p>Ca marche ! Ton site est en ligne.</p>
-<button>Voir les bijoux</button>
+<div id="login">
+<div class="logo">Djewel <span>AI</span></div>
+<div class="slogan">Penser · Créer · Innover</div>
+<div class="sous">L'avenir commence ici.</div>
+<button class="btn" onclick="entrer()">G Continuer avec Google <span>></span></button>
+<button class="btn btn2" onclick="entrer()">Continuer avec Apple <span>></span></button>
+<button class="btn btn3" onclick="entrer()">Continuer avec e-mail <span>></span></button>
+<button class="btn btn4" onclick="entrer()">Continuer avec téléphone <span>></span></button>
+<div class="small">En continuant, tu acceptes les conditions d'utilisation<br>et la politique de confidentialité.</div>
+<div class="badge">Djewel AI · Plus qu'une IA</div>
+</div>
+<div id="chat">
+<div class="top"><b>Djewel AI</b><span onclick="location.reload()" style="cursor:pointer">X</span></div>
+<div id="msgs"><div class="msg ai">Bonjour ! Je suis Djewel AI. Pose-moi une question, je vais t'aider à penser, créer et innover.</div>
+<div class="sug" onclick="ask(this)">Ecris-moi une histoire</div>
+<div class="sug" onclick="ask(this)">Aide-moi pour mes devoirs</div>
+<div class="sug" onclick="ask(this)">Donne-moi une idée de business</div>
+</div>
+</div>
+<div class="input" style="display:none" id="bar"><input id="q" placeholder="Ecris ton message..."><button class="send" onclick="send()">></button></div>
+<script>
+function entrer(){document.getElementById('login').style.display='none';document.getElementById('chat').style.display='block';document.getElementById('bar').style.display='flex'}
+function ask(el){document.getElementById('q').value=el.innerText;send()}
+function send(){
+let v=document.getElementById('q').value;if(!v) return;
+let m=document.getElementById('msgs');
+m.innerHTML+='<div class="msg me">'+v+'</div>';
+document.getElementById('q').value='';
+let rep="Bonne question ! Voici mon idée pour : "+v+". Dis-moi plus de détails et je vais t'aider à aller plus loin.";
+if(v.toLowerCase().includes('histoire')) rep="Il était une fois à Bamako, un jeune rêveur nommé Djewel qui avait une IA magique... Il lui demanda de créer l'avenir, et l'IA lui répondit : Commençons maintenant ! Veux-tu la suite ?";
+if(v.toLowerCase().includes('business')) rep="Super idée de business : 1. Crée une page Djewel AI 2. Propose de l'aide aux devoirs 3. Vends des designs. Tu peux commencer avec 0 FCFA, juste avec ton téléphone !";
+if(v.toLowerCase().includes('devoir')) rep="Je peux t'aider ! Dis-moi c'est quel devoir ? Maths, Français, Histoire ? Envoie-moi l'exercice et je t'explique étape par étape.";
+setTimeout(()=>{m.innerHTML+='<div class="msg ai">'+rep+'</div>';m.scrollTop=m.scrollHeight},600);
+m.scrollTop=m.scrollHeight;
+}
+</script>
 </body>
 </html>
+
