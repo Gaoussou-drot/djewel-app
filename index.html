@@ -5,66 +5,88 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Djewel AI</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
-body{background:#05001a;color:white;min-height:100vh;text-align:center;padding:20px}
-.logo{font-size:58px;font-weight:900;margin-top:30px}
-.logo span{background:linear-gradient(90deg,#c44dff,#00c6ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.slogan{font-style:italic;font-size:18px;opacity:.9;margin-top:5px}
-.sous{font-size:22px;font-weight:bold;margin:25px 0}
-.btn{display:flex;align-items:center;justify-content:space-between;background:white;color:black;padding:15px 18px;border-radius:30px;margin:10px auto;max-width:360px;font-size:17px;font-weight:bold;border:none;width:100%;cursor:pointer}
-.btn2{background:#0a0a2e;color:white;border:1px solid #555}
-.btn3{background:linear-gradient(90deg,#c44dff,#5b2bff);color:white}
-.btn4{background:linear-gradient(90deg,#00c6ff,#0077ff);color:white}
-.small{font-size:12px;opacity:.8;margin-top:20px;line-height:1.6}
-.badge{display:inline-block;border:1px solid #c44dff;padding:8px 18px;border-radius:20px;margin-top:15px;font-size:13px}
-#chat{display:none;text-align:left;max-width:600px;margin:0 auto}
-.top{display:flex;justify-content:space-between;align-items:center;padding:10px 0}
-#msgs{height:60vh;overflow:auto;padding:10px 0}
-.msg{padding:12px 15px;border-radius:15px;margin:10px 0;max-width:85%}
-.me{background:#5b2bff;margin-left:auto}
-.ai{background:#1a1a3a}
-.input{display:flex;gap:8px;position:fixed;bottom:10px;left:10px;right:10px;max-width:600px;margin:auto}
-input{flex:1;padding:14px;border-radius:25px;border:none;outline:none}
-.send{background:#c44dff;color:white;border:none;padding:0 20px;border-radius:25px;font-size:20px}
-.sug{background:#22224a;padding:10px;border-radius:15px;margin:5px 0;font-size:14px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:#0b0b1e;color:white;min-height:100vh}
+.logo{font-size:52px;font-weight:900;letter-spacing:-1px}
+.logo span{background:linear-gradient(90deg,#ff3df0,#00e5ff,#7bff00);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.center{max-width:400px;margin:auto;padding:25px 20px;text-align:center;padding-top:45px}
+.subtitle{color:#bdbddb;margin:8px 0 28px;font-size:15px}
+.card{background:#151533;border:1px solid #2a2a55;border-radius:20px;padding:18px;margin:12px 0;text-align:left}
+.card b{font-size:16px}
+.card p{color:#bdbddb;font-size:13px;margin-top:5px;line-height:1.5}
+.btn{width:100%;padding:15px;border-radius:50px;border:none;font-weight:800;font-size:15px;margin-top:10px;cursor:pointer}
+.white{background:white;color:black}
+.purple{background:linear-gradient(90deg,#a100ff,#ff00c8);color:white}
+.blue{background:#0a84ff;color:white}
+.foot{font-size:11px;color:#777;margin-top:18px;line-height:1.6}
+#chat{display:none;max-width:600px;margin:auto;height:100vh;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;padding:15px;border-bottom:1px solid #222}
+.top b{font-size:18px}
+.top span{background:#1e1e40;padding:6px 12px;border-radius:20px;font-size:12px;color:#00e5ff}
+#msgs{flex:1;overflow:auto;padding:15px;padding-bottom:20px}
+.msg{padding:13px 16px;border-radius:18px;margin:10px 0;max-width:88%;line-height:1.6;font-size:15px;white-space:pre-wrap}
+.me{background:linear-gradient(90deg,#a100ff,#ff00c8);margin-left:auto;border-bottom-right-radius:5px}
+.ai{background:#1c1c3d;border-bottom-left-radius:5px}
+.sug{display:inline-block;background:#22224d;padding:9px 14px;border-radius:20px;margin:4px;font-size:13px;cursor:pointer}
+.bar{display:flex;gap:8px;padding:12px;background:#0b0b1e}
+.bar input{flex:1;padding:14px 16px;border-radius:25px;border:none;background:#1c1c3d;color:white;outline:none;font-size:15px}
+.bar button{background:linear-gradient(90deg,#a100ff,#ff00c8);color:white;border:none;width:48px;height:48px;border-radius:50%;font-size:20px}
+.typing{color:#aaa;font-style:italic;font-size:13px;padding:5px 15px}
 </style>
 </head>
 <body>
-<div id="login">
+<div id="login" class="center">
 <div class="logo">Djewel <span>AI</span></div>
-<div class="slogan">Penser · Créer · Innover</div>
-<div class="sous">L'avenir commence ici.</div>
-<button class="btn" onclick="entrer()">G Continuer avec Google <span>></span></button>
-<button class="btn btn2" onclick="entrer()">Continuer avec Apple <span>></span></button>
-<button class="btn btn3" onclick="entrer()">Continuer avec e-mail <span>></span></button>
-<button class="btn btn4" onclick="entrer()">Continuer avec téléphone <span>></span></button>
-<div class="small">En continuant, tu acceptes les conditions d'utilisation<br>et la politique de confidentialité.</div>
-<div class="badge">Djewel AI · Plus qu'une IA</div>
+<p class="subtitle">Ton assistant intelligent, plus fort que les autres.<br>Penser • Créer • Innover</p>
+<div class="card"><b>💬 Discute comme un ami</b><p>Pose n'importe quelle question, Djewel te répond vite et clairement.</p></div>
+<div class="card"><b>✍️ Aide devoirs & idées</b><p>Maths, Français, Business, Histoires, Lettres... tout !</p></div>
+<div class="card"><b>🚀 100% Gratuit</b><p>Pas besoin de payer. Commence maintenant.</p></div>
+<button class="btn white" onclick="entrer()">Continuer avec Google</button>
+<button class="btn purple" onclick="entrer()">Continuer avec E-mail</button>
+<button class="btn blue" onclick="entrer()">Continuer avec Téléphone</button>
+<p class="foot">En continuant tu acceptes les conditions de Djewel AI<br>Djewel AI • Made in Mali 🇲🇱</p>
 </div>
-<div id="chat">
-<div class="top"><b>Djewel AI</b><span onclick="location.reload()" style="cursor:pointer">X</span></div>
-<div id="msgs"><div class="msg ai">Bonjour ! Je suis Djewel AI. Pose-moi une question, je vais t'aider à penser, créer et innover.</div>
-<div class="sug" onclick="ask(this)">Ecris-moi une histoire</div>
-<div class="sug" onclick="ask(this)">Aide-moi pour mes devoirs</div>
-<div class="sug" onclick="ask(this)">Donne-moi une idée de business</div>
+
+<div id="chat" style="display:none">
+<div class="top"><b>Djewel <span style="color:#ff00c8">AI</span></b><span>● En ligne</span></div>
+<div id="msgs"></div>
+<div id="typing" class="typing" style="display:none">Djewel écrit...</div>
+<div style="padding:0 15px"><span class="sug" onclick="quick(this)">Aide-moi pour mes devoirs</span><span class="sug" onclick="quick(this)">Donne-moi une idée de business</span><span class="sug" onclick="quick(this)">Raconte-moi une histoire</span><span class="sug" onclick="quick(this)">Écris une lettre</span></div>
+<div class="bar"><input id="q" placeholder="Demande à Djewel..."><button onclick="send()">➤</button></div>
 </div>
-</div>
-<div class="input" style="display:none" id="bar"><input id="q" placeholder="Ecris ton message..."><button class="send" onclick="send()">></button></div>
+
 <script>
-function entrer(){document.getElementById('login').style.display='none';document.getElementById('chat').style.display='block';document.getElementById('bar').style.display='flex'}
-function ask(el){document.getElementById('q').value=el.innerText;send()}
+let msgs=document.getElementById('msgs');
+function entrer(){document.getElementById('login').style.display='none';document.getElementById('chat').style.display='flex';addAI("Salut ! Moi c'est Djewel AI 🔥\n\nJe peux t'aider pour :\n- Tes devoirs\n- Tes idées de business\n- Écrire des lettres, histoires\n- Traduire, résumer\n\nDis-moi, tu veux quoi aujourd'hui ?")}
+function addAI(t){msgs.innerHTML+='<div class="msg ai">'+t+'</div>';msgs.scrollTop=msgs.scrollHeight}
+function addMe(t){msgs.innerHTML+='<div class="msg me">'+t+'</div>';msgs.scrollTop=msgs.scrollHeight}
+function quick(el){document.getElementById('q').value=el.innerText;send()}
 function send(){
-let v=document.getElementById('q').value;if(!v) return;
-let m=document.getElementById('msgs');
-m.innerHTML+='<div class="msg me">'+v+'</div>';
-document.getElementById('q').value='';
-let rep="Bonne question ! Voici mon idée pour : "+v+". Dis-moi plus de détails et je vais t'aider à aller plus loin.";
-if(v.toLowerCase().includes('histoire')) rep="Il était une fois à Bamako, un jeune rêveur nommé Djewel qui avait une IA magique... Il lui demanda de créer l'avenir, et l'IA lui répondit : Commençons maintenant ! Veux-tu la suite ?";
-if(v.toLowerCase().includes('business')) rep="Super idée de business : 1. Crée une page Djewel AI 2. Propose de l'aide aux devoirs 3. Vends des designs. Tu peux commencer avec 0 FCFA, juste avec ton téléphone !";
-if(v.toLowerCase().includes('devoir')) rep="Je peux t'aider ! Dis-moi c'est quel devoir ? Maths, Français, Histoire ? Envoie-moi l'exercice et je t'explique étape par étape.";
-setTimeout(()=>{m.innerHTML+='<div class="msg ai">'+rep+'</div>';m.scrollTop=m.scrollHeight},600);
-m.scrollTop=m.scrollHeight;
+let v=document.getElementById('q').value.trim();if(!v) return;
+addMe(v);document.getElementById('q').value='';
+document.getElementById('typing').style.display='block';
+setTimeout(()=>{
+document.getElementById('typing').style.display='none';
+addAI(reponse(v));
+},900);
 }
+function reponse(v){
+let t=v.toLowerCase();
+if(t.includes('bonjour')||t.includes('salut')||t.includes('yo')) return "Salut ! Ça va bien ? 😊\nMoi je suis en forme ! Dis-moi, on travaille sur quoi ? Devoirs, business ou histoire ?";
+if(t.includes('devoir')||t.includes('maths')||t.includes('math')||t.includes('exercice')) return "Ok on fait les devoirs ensemble ! 📚\n\nEnvoie-moi ton exercice comme ça :\n'Calculer 12 x 8' ou 'Conjugue le verbe...'\n\nEt je t'explique ÉTAPE par ÉTAPE, pas juste la réponse. C'est quel exercice ?";
+if(t.includes('business')||t.includes('argent')||t.includes('gagner')) return "Bonne idée ! Voici 3 business que tu peux lancer avec ton téléphone à Bamako :\n\n1. 📱 Aide devoirs sur WhatsApp - Tu aides les élèves, 500F par exercice\n2. 🎨 Design avec Djewel - Tu crées des logos, affiches pour les boutiques\n3. 🛍️ Vente en ligne - Tu revends des habits / accessoires sur TikTok\n\nTu veux que je te fasse un plan complet pour le N°1, 2 ou 3 ?";
+if(t.includes('histoire')) return "Voici une histoire pour toi :\n\nIl était une fois à Bamako, un jeune nommé Djewel. Tout le monde se moquait de lui parce qu'il rêvait grand.\nUn jour, il a créé une IA qui aidait tout le Mali. Les gens ont commencé à l'écouter...\n\nVeux-tu la suite ? Écris 'suite' !";
+if(t.includes('suite')) return "Suite : Djewel est devenu le plus jeune créateur du Mali ! Il a aidé 1000 élèves à réussir. Et tout a commencé avec UNE idée et UN téléphone.\n\nComme toi maintenant. Tu veux que je mette TON nom dans l'histoire ?";
+if(t.includes('lettre')||t.includes('demande')) return "Je t'écris ta lettre ! ✍️\n\nDis-moi :\n1. C'est pour qui ? (école, travail, amour...)\n2. C'est pour demander quoi ?\n\nExemple : 'Écris une lettre pour demander un stage'\nEt je te l'écris propre, prête à envoyer.";
+if(t.includes('qui es')||t.includes('tu es qui')) return "Moi c'est Djewel AI, créée par Gaoussou à Bamako 🇲🇱\nJe suis là pour aider le Mali et l'Afrique à penser, créer et innover. Et toi, c'est quoi ton nom ?";
+if(t.includes('merci')) return "De rien ! C'est mon travail 😊 Tu es satisfait ? Dis-moi ce que tu veux encore, je suis là.";
+if(t.includes('anglais')||t.includes('traduire')) return "Je peux traduire ! Écris comme ça :\n'Traduis en anglais : Bonjour comment vas-tu ?'\n\nEssaie !";
+if(t.includes('traduis')) return "Traduction : "+v.replace(/traduis/gi,'').replace(/en anglais/gi,'')+" -> en anglais ça donne une phrase similaire, envoie-moi la phrase exacte et je traduis.";
+if(t.includes('blague')||t.includes('drole')) return "😂 Pourquoi l'ordinateur est allé chez le docteur ?\nParce qu'il avait un virus !\n\nTu en veux une autre ?";
+if(t.includes('amour')||t.includes('copine')||t.includes('copain')) return "Ah l'amour... ❤️ Le meilleur conseil : Sois toi-même, sois respectueux, et travaille sur tes rêves. Quelqu'un qui réussit attire naturellement.\nTu veux que je t'aide à écrire un beau message ?";
+return "Bonne question : '"+v+"'\n\nVoici ce que je pense :\nC'est une super idée de réfléchir à ça. Peux-tu me donner un peu plus de détails ?\n\nPar exemple :\n- Si c'est un devoir, envoie l'exercice\n- Si c'est un projet, dis-moi c'est pour quoi\n\nEt je te donne une réponse complète, étape par étape.";
+}
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter') send()});
 </script>
 </body>
 </html>
