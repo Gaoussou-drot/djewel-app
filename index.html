@@ -5,86 +5,142 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Djewel AI</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
 body{background:#0b0b1e;color:white;min-height:100vh}
-.logo{font-size:52px;font-weight:900;letter-spacing:-1px}
-.logo span{background:linear-gradient(90deg,#ff3df0,#00e5ff,#7bff00);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.center{max-width:400px;margin:auto;padding:25px 20px;text-align:center;padding-top:45px}
-.subtitle{color:#bdbddb;margin:8px 0 28px;font-size:15px}
-.card{background:#151533;border:1px solid #2a2a55;border-radius:20px;padding:18px;margin:12px 0;text-align:left}
-.card b{font-size:16px}
-.card p{color:#bdbddb;font-size:13px;margin-top:5px;line-height:1.5}
+.cover{max-width:420px;margin:auto;min-height:100vh;display:flex;flex-direction:column;padding:0 0 20px}
+.cover-img{width:100%;height:300px;object-fit:cover;border-radius:0 0 35px 35px;background:#1a1a2e}
+.cover-content{padding:20px;text-align:center;margin-top:-50px}
+.avatar{width:95px;height:95px;border-radius:30px;margin:auto;overflow:hidden;border:4px solid #0b0b1e;box-shadow:0 10px 30px rgba(0,229,255,.6)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.logo{font-size:46px;font-weight:900;margin-top:10px}
+.logo span{background:linear-gradient(90deg,#00e5ff,#a100ff,#ff00c8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.subtitle{color:#bdbddb;margin:8px 0 18px;font-size:14px;line-height:1.5}
+.badge{display:inline-block;background:#1e1e40;border:1px solid #333;padding:6px 12px;border-radius:20px;font-size:12px;margin:3px;color:#00e5ff}
+.features{display:flex;gap:10px;margin:18px 0}
+.feat{flex:1;background:#151533;border:1px solid #2a2a55;border-radius:18px;padding:14px 8px}
+.feat div{font-size:24px}
+.feat b{font-size:12px;display:block;margin:6px 0 3px}
+.feat p{font-size:11px;color:#aaa;line-height:1.4}
 .btn{width:100%;padding:15px;border-radius:50px;border:none;font-weight:800;font-size:15px;margin-top:10px;cursor:pointer}
 .white{background:white;color:black}
 .purple{background:linear-gradient(90deg,#a100ff,#ff00c8);color:white}
 .blue{background:#0a84ff;color:white}
-.foot{font-size:11px;color:#777;margin-top:18px;line-height:1.6}
-#chat{display:none;max-width:600px;margin:auto;height:100vh;display:flex;flex-direction:column}
-.top{display:flex;justify-content:space-between;align-items:center;padding:15px;border-bottom:1px solid #222}
-.top b{font-size:18px}
-.top span{background:#1e1e40;padding:6px 12px;border-radius:20px;font-size:12px;color:#00e5ff}
-#msgs{flex:1;overflow:auto;padding:15px;padding-bottom:20px}
-.msg{padding:13px 16px;border-radius:18px;margin:10px 0;max-width:88%;line-height:1.6;font-size:15px;white-space:pre-wrap}
+.foot{font-size:11px;color:#777;margin-top:16px}
+#chat{display:none;max-width:600px;margin:auto;height:100vh;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;padding:12px 15px;border-bottom:1px solid #222}
+.top img{width:38px;height:38px;border-radius:12px;object-fit:cover}
+.top span{background:#1e1e40;padding:6px 12px;border-radius:20px;font-size:12px;color:#00e5ff;margin-left:auto}
+#msgs{flex:1;overflow:auto;padding:15px}
+.msg{padding:13px 16px;border-radius:18px;margin:10px 0;max-width:92%;line-height:1.6;font-size:15px;white-space:pre-wrap}
 .me{background:linear-gradient(90deg,#a100ff,#ff00c8);margin-left:auto;border-bottom-right-radius:5px}
 .ai{background:#1c1c3d;border-bottom-left-radius:5px}
+.msg img{width:100%;border-radius:12px;margin-top:8px}
 .sug{display:inline-block;background:#22224d;padding:9px 14px;border-radius:20px;margin:4px;font-size:13px;cursor:pointer}
-.bar{display:flex;gap:8px;padding:12px;background:#0b0b1e}
-.bar input{flex:1;padding:14px 16px;border-radius:25px;border:none;background:#1c1c3d;color:white;outline:none;font-size:15px}
-.bar button{background:linear-gradient(90deg,#a100ff,#ff00c8);color:white;border:none;width:48px;height:48px;border-radius:50%;font-size:20px}
+.bar{display:flex;gap:6px;padding:10px;align-items:center}
+.bar input{flex:1;padding:14px 16px;border-radius:25px;border:none;background:#1c1c3d;color:white;outline:none}
+.iconBtn{background:#1c1c3d;color:white;border:none;width:48px;height:48px;border-radius:50%;font-size:20px;cursor:pointer}
+.sendBtn{background:linear-gradient(90deg,#a100ff,#ff00c8);color:white;border:none;width:48px;height:48px;border-radius:50%;font-size:20px;cursor:pointer}
 .typing{color:#aaa;font-style:italic;font-size:13px;padding:5px 15px}
+.tools{display:flex;gap:6px;padding:0 15px 5px}
+.tools button{background:#22224d;color:white;border:none;padding:8px 12px;border-radius:20px;font-size:12px;cursor:pointer}
 </style>
 </head>
 <body>
-<div id="login" class="center">
+<div id="login" class="cover">
+<img class="cover-img" src="cover.jpg">
+<div class="cover-content">
+<div class="avatar"><img src="cover.jpg"></div>
 <div class="logo">Djewel <span>AI</span></div>
-<p class="subtitle">Ton assistant intelligent, plus fort que les autres.<br>Penser • Créer • Innover</p>
-<div class="card"><b>💬 Discute comme un ami</b><p>Pose n'importe quelle question, Djewel te répond vite et clairement.</p></div>
-<div class="card"><b>✍️ Aide devoirs & idées</b><p>Maths, Français, Business, Histoires, Lettres... tout !</p></div>
-<div class="card"><b>🚀 100% Gratuit</b><p>Pas besoin de payer. Commence maintenant.</p></div>
+<p class="subtitle">Ton assistant intelligent du Mali 🇲🇱<br><b style="color:white">Penser • Créer • Innover</b></p>
+<div><span class="badge">✨ NOUVEAU V6</span> <span class="badge">🔥 100% Gratuit</span> <span class="badge">🇲🇱 Made in Mali</span></div>
+<div class="features">
+<div class="feat"><div>📷</div><b>Caméra</b><p>Photo de ton devoir</p></div>
+<div class="feat"><div>🎤</div><b>Vocal</b><p>Parle à Djewel</p></div>
+<div class="feat"><div>🎨</div><b>Photos IA</b><p>Crée des images</p></div>
+</div>
 <button class="btn white" onclick="entrer()">Continuer avec Google</button>
 <button class="btn purple" onclick="entrer()">Continuer avec E-mail</button>
 <button class="btn blue" onclick="entrer()">Continuer avec Téléphone</button>
-<p class="foot">En continuant tu acceptes les conditions de Djewel AI<br>Djewel AI • Made in Mali 🇲🇱</p>
+<p class="foot">Djewel AI • Gaoussou Drot © 2026</p>
 </div>
-
+</div>
 <div id="chat" style="display:none">
-<div class="top"><b>Djewel <span style="color:#ff00c8">AI</span></b><span>● En ligne</span></div>
+<div class="top"><img src="cover.jpg"><b>Djewel <span style="color:#ff00c8">AI</span></b><span>● V6 en ligne</span></div>
 <div id="msgs"></div>
-<div id="typing" class="typing" style="display:none">Djewel écrit...</div>
-<div style="padding:0 15px"><span class="sug" onclick="quick(this)">Aide-moi pour mes devoirs</span><span class="sug" onclick="quick(this)">Donne-moi une idée de business</span><span class="sug" onclick="quick(this)">Raconte-moi une histoire</span><span class="sug" onclick="quick(this)">Écris une lettre</span></div>
-<div class="bar"><input id="q" placeholder="Demande à Djewel..."><button onclick="send()">➤</button></div>
+<div id="typing" class="typing" style="display:none">Djewel réfléchit...</div>
+<div class="tools">
+<button onclick="document.getElementById('cam').click()">📷 Caméra</button>
+<button onclick="startVoice()">🎤 Parler</button>
+<button onclick="askImage()">🎨 Créer une photo</button>
+<button onclick="speakLast()">🔊 Lire la réponse</button>
 </div>
-
+<div style="padding:0 15px"><span class="sug" onclick="quick(this)">2+2+2 = ?</span><span class="sug" onclick="quick(this)">Dessine un lion au Mali</span><span class="sug" onclick="quick(this)">Capitale du Mali ?</span></div>
+<div class="bar">
+<button class="iconBtn" onclick="document.getElementById('cam').click()">📷</button>
+<button class="iconBtn" onclick="startVoice()">🎤</button>
+<input id="q" placeholder="Demande, parle ou prends une photo...">
+<button class="sendBtn" onclick="send()">➤</button>
+</div>
+<input type="file" id="cam" accept="image/*" capture="environment" style="display:none" onchange="handlePhoto(this)">
+</div>
 <script>
 let msgs=document.getElementById('msgs');
-function entrer(){document.getElementById('login').style.display='none';document.getElementById('chat').style.display='flex';addAI("Salut ! Moi c'est Djewel AI 🔥\n\nJe peux t'aider pour :\n- Tes devoirs\n- Tes idées de business\n- Écrire des lettres, histoires\n- Traduire, résumer\n\nDis-moi, tu veux quoi aujourd'hui ?")}
-function addAI(t){msgs.innerHTML+='<div class="msg ai">'+t+'</div>';msgs.scrollTop=msgs.scrollHeight}
-function addMe(t){msgs.innerHTML+='<div class="msg me">'+t+'</div>';msgs.scrollTop=msgs.scrollHeight}
+let lastAI="";
+function entrer(){document.getElementById('login').style.display='none';document.getElementById('chat').style.display='flex';addAI("Salut ! Moi c'est Djewel V6 🔥\n\nTu vois ma nouvelle tête ? C'est moi !\n\n📷 Caméra • 🎤 Vocal • 🎨 Photos\n\nEssaie : 'Dessine un lion'")}
+function addAI(t){lastAI=t;msgs.innerHTML+='<div class="msg ai">'+t.replace(/</g,'&lt;')+'</div>';msgs.scrollTop=msgs.scrollHeight}
+function addMe(t){msgs.innerHTML+='<div class="msg me">'+t.replace(/</g,'&lt;')+'</div>';msgs.scrollTop=msgs.scrollHeight}
 function quick(el){document.getElementById('q').value=el.innerText;send()}
-function send(){
+function askImage(){let p=prompt("Quelle photo tu veux que je crée ?");if(p){document.getElementById('q').value="Dessine "+p;send();}}
+function handlePhoto(input){
+let file=input.files[0];if(!file) return;
+let reader=new FileReader();
+reader.onload=function(e){
+msgs.innerHTML+='<div class="msg me">📷 Ma photo :<br><img src="'+e.target.result+'"></div>';msgs.scrollTop=msgs.scrollHeight;
+addAI("J'ai bien reçu ta photo ! 📷\n\nDis-moi : 'Aide-moi pour cet exercice' et je t'aide.");
+};
+reader.readAsDataURL(file);
+}
+function startVoice(){
+let Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!Rec){alert("Vocal non supporté sur cet iPhone. Écris ta question.");return;}
+let r=new Rec();r.lang='fr-FR';
+document.getElementById('typing').innerText="🎤 J'écoute... parle maintenant";document.getElementById('typing').style.display='block';
+r.onresult=function(e){let txt=e.results[0][0].transcript;document.getElementById('typing').style.display='none';document.getElementById('q').value=txt;send();};
+r.onerror=function(){document.getElementById('typing').style.display='none';};
+r.start();
+}
+function speakLast(){if(!lastAI) return;let u=new SpeechSynthesisUtterance(lastAI);u.lang='fr-FR';speechSynthesis.speak(u);}
+function tryMath(v){
+let clean=v.toLowerCase().replace(/=/g,'').replace(/\?/g,'').replace(/combien fait/g,'').replace(/calcule/g,'').trim();
+if(!/^[0-9+\-*/(). x×÷\s]+$/.test(clean)) return null;
+clean=clean.replace(/x/g,'*').replace(/×/g,'*').replace(/÷/g,'/');
+try{let r=eval(clean);if(typeof r!=='number'||!isFinite(r)) return null;return "✅ "+v+" = "+r+"\n\nExplication :\n"+clean+" = "+r;}catch(e){return null}
+}
+async function send(){
 let v=document.getElementById('q').value.trim();if(!v) return;
 addMe(v);document.getElementById('q').value='';
-document.getElementById('typing').style.display='block';
-setTimeout(()=>{
-document.getElementById('typing').style.display='none';
-addAI(reponse(v));
-},900);
+let low=v.toLowerCase();
+if(low.includes("dessine")||low.includes("crée une image")||low.includes("cree une image")||low.includes("image de")||low.includes("photo de")){
+let prompt=v.replace(/dessine/i,'').replace(/crée une image/i,'').replace(/crée/i,'').trim();
+if(!prompt) prompt="un lion au Mali";
+addAI("🎨 Je crée ta photo : '"+prompt+"' ... Attends 3 secondes...");
+let url="https://image.pollinations.ai/prompt/"+encodeURIComponent(prompt+", beau, haute qualité")+"?width=512&height=512&seed="+Math.floor(Math.random()*10000)+"&nologo=true";
+setTimeout(()=>{msgs.innerHTML+='<div class="msg ai">Voici ta photo 🎨<br><img src="'+url+'"><br><br>Tu veux une autre ? Dis : Dessine un ...</div>';msgs.scrollTop=msgs.scrollHeight;lastAI="Voici ta photo de "+prompt;},800);
+return;
 }
-function reponse(v){
-let t=v.toLowerCase();
-if(t.includes('bonjour')||t.includes('salut')||t.includes('yo')) return "Salut ! Ça va bien ? 😊\nMoi je suis en forme ! Dis-moi, on travaille sur quoi ? Devoirs, business ou histoire ?";
-if(t.includes('devoir')||t.includes('maths')||t.includes('math')||t.includes('exercice')) return "Ok on fait les devoirs ensemble ! 📚\n\nEnvoie-moi ton exercice comme ça :\n'Calculer 12 x 8' ou 'Conjugue le verbe...'\n\nEt je t'explique ÉTAPE par ÉTAPE, pas juste la réponse. C'est quel exercice ?";
-if(t.includes('business')||t.includes('argent')||t.includes('gagner')) return "Bonne idée ! Voici 3 business que tu peux lancer avec ton téléphone à Bamako :\n\n1. 📱 Aide devoirs sur WhatsApp - Tu aides les élèves, 500F par exercice\n2. 🎨 Design avec Djewel - Tu crées des logos, affiches pour les boutiques\n3. 🛍️ Vente en ligne - Tu revends des habits / accessoires sur TikTok\n\nTu veux que je te fasse un plan complet pour le N°1, 2 ou 3 ?";
-if(t.includes('histoire')) return "Voici une histoire pour toi :\n\nIl était une fois à Bamako, un jeune nommé Djewel. Tout le monde se moquait de lui parce qu'il rêvait grand.\nUn jour, il a créé une IA qui aidait tout le Mali. Les gens ont commencé à l'écouter...\n\nVeux-tu la suite ? Écris 'suite' !";
-if(t.includes('suite')) return "Suite : Djewel est devenu le plus jeune créateur du Mali ! Il a aidé 1000 élèves à réussir. Et tout a commencé avec UNE idée et UN téléphone.\n\nComme toi maintenant. Tu veux que je mette TON nom dans l'histoire ?";
-if(t.includes('lettre')||t.includes('demande')) return "Je t'écris ta lettre ! ✍️\n\nDis-moi :\n1. C'est pour qui ? (école, travail, amour...)\n2. C'est pour demander quoi ?\n\nExemple : 'Écris une lettre pour demander un stage'\nEt je te l'écris propre, prête à envoyer.";
-if(t.includes('qui es')||t.includes('tu es qui')) return "Moi c'est Djewel AI, créée par Gaoussou à Bamako 🇲🇱\nJe suis là pour aider le Mali et l'Afrique à penser, créer et innover. Et toi, c'est quoi ton nom ?";
-if(t.includes('merci')) return "De rien ! C'est mon travail 😊 Tu es satisfait ? Dis-moi ce que tu veux encore, je suis là.";
-if(t.includes('anglais')||t.includes('traduire')) return "Je peux traduire ! Écris comme ça :\n'Traduis en anglais : Bonjour comment vas-tu ?'\n\nEssaie !";
-if(t.includes('traduis')) return "Traduction : "+v.replace(/traduis/gi,'').replace(/en anglais/gi,'')+" -> en anglais ça donne une phrase similaire, envoie-moi la phrase exacte et je traduis.";
-if(t.includes('blague')||t.includes('drole')) return "😂 Pourquoi l'ordinateur est allé chez le docteur ?\nParce qu'il avait un virus !\n\nTu en veux une autre ?";
-if(t.includes('amour')||t.includes('copine')||t.includes('copain')) return "Ah l'amour... ❤️ Le meilleur conseil : Sois toi-même, sois respectueux, et travaille sur tes rêves. Quelqu'un qui réussit attire naturellement.\nTu veux que je t'aide à écrire un beau message ?";
-return "Bonne question : '"+v+"'\n\nVoici ce que je pense :\nC'est une super idée de réfléchir à ça. Peux-tu me donner un peu plus de détails ?\n\nPar exemple :\n- Si c'est un devoir, envoie l'exercice\n- Si c'est un projet, dis-moi c'est pour quoi\n\nEt je te donne une réponse complète, étape par étape.";
+let m=tryMath(v);if(m){addAI(m);return;}
+document.getElementById('typing').innerText="Djewel réfléchit...";document.getElementById('typing').style.display='block';
+try{
+let system="Tu es Djewel AI, professeur du Mali. Tu parles français très simple. Tu donnes des réponses CORRECTES et VRAIES. Pour les maths, montre le calcul étape par étape. Ne jamais inventer. Question : ";
+let res=await fetch("https://text.pollinations.ai/"+encodeURIComponent(system+v)+"?model=openai");
+let txt=await res.text();
+document.getElementById('typing').style.display='none';
+if(!txt||txt.length<3) throw new Error("vide");
+addAI(txt);
+}catch(e){
+document.getElementById('typing').style.display='none';
+addAI("Connexion coupée, réessaie. Pour les maths je calcule quand même : essaie 2+2+2");
+}
 }
 document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter') send()});
 </script>
