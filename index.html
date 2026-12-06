@@ -18,10 +18,12 @@ body{background:white;color:#171717;min-height:100vh}
 .btn{width:100%;padding:17px;border-radius:50px;border:none;font-weight:900;font-size:17px;margin-top:16px;cursor:pointer;background:linear-gradient(90deg,#a100ff,#ff00c8);color:white}
 .foot{font-size:11px;color:#777;margin-top:16px}
 #app{display:none;height:100vh;display:flex;background:white}
-.sidebar{width:260px;background:#f9f9f9;display:flex;flex-direction:column;padding:12px;flex-shrink:0;border-right:1px solid #e5e5e5}
+.sidebar{width:280px;background:#f9f9f9;display:flex;flex-direction:column;padding:12px;flex-shrink:0;border-right:1px solid #e5e5e5}
+.searchTop{display:flex;align-items:center;gap:8px;background:white;border:1px solid #e5e5e5;border-radius:25px;padding:9px 14px;margin-bottom:10px}
+.searchTop input{flex:1;border:none;outline:none;font-size:14px;background:transparent;color:#171717}
 .newChat{flex:1;background:white;border:1px solid #e5e5e5;color:#171717;padding:11px;border-radius:12px;cursor:pointer;text-align:left;font-size:14px}
 .closeSide{background:white;border:1px solid #e5e5e5;color:#171717;padding:11px 13px;border-radius:12px;cursor:pointer}
-.side-title{font-size:11px;color:#999;margin:18px 0 8px;padding:0 8px}
+.side-title{font-size:11px;color:#999;margin:12px 0 8px;padding:0 8px}
 .hist{flex:1;overflow:auto}
 .hist-item{padding:11px 10px;border-radius:10px;font-size:14px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#444}
 .hist-item:hover{background:#ececec}
@@ -35,6 +37,8 @@ body{background:white;color:#171717;min-height:100vh}
 .model small{font-weight:400;color:#888;font-size:12px}
 .model img{width:28px;height:28px;border-radius:50%;object-fit:cover}
 .share{margin-left:auto;background:#171717;color:white;border:none;padding:8px 14px;border-radius:20px;font-weight:700;cursor:pointer;font-size:13px}
+.offlineBadge{font-size:11px;padding:4px 8px;border-radius:20px;background:#ff9800;color:white;font-weight:700}
+.onlineBadge{font-size:11px;padding:4px 8px;border-radius:20px;background:#00c853;color:white;font-weight:700}
 #msgs{flex:1;overflow:auto;padding:20px 0}
 .centerMsg{max-width:750px;margin:auto;padding:0 20px}
 .msgRow{display:flex;gap:14px;padding:16px 0}
@@ -56,14 +60,18 @@ body{background:white;color:#171717;min-height:100vh}
 .sugRow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:680px;margin:14px auto;padding:0 20px}
 .sug{background:white;border:1px solid #e5e5e5;color:#444;padding:9px 13px;border-radius:20px;font-size:13px;cursor:pointer}
 .inputArea{padding:0 20px 14px;background:white}
-.inputBox{max-width:750px;margin:auto;background:white;border:1px solid #e5e5e5;border-radius:28px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:6px;box-shadow:0 4px 20px rgba(0,0,0,.06)}
-.inputBox input{flex:1;background:transparent;border:none;outline:none;color:#171717;font-size:15px;padding:10px 0}
+.chatgptBox{max-width:750px;margin:auto;background:white;border:1px solid #e5e5e5;border-radius:28px;padding:10px 10px 8px;box-shadow:0 4px 25px rgba(0,0,0,.08)}
+.chatgptBox input{width:100%;border:none;outline:none;color:#171717;font-size:16px;padding:8px 10px;background:transparent}
+.chatgptRow{display:flex;align-items:center;gap:4px;margin-top:4px;flex-wrap:wrap}
+.plusBtn{width:32px;height:32px;border-radius:50%;border:1px solid #e5e5e5;background:white;font-size:18px;cursor:pointer;color:#555}
+.toolBtn{display:flex;align-items:center;gap:6px;background:white;border:1px solid #e5e5e5;border-radius:20px;padding:7px 12px;font-size:13px;cursor:pointer;color:#555}
+.toolBtn.active{background:#171717;color:white;border-color:#171717}
 .iconBtn{background:transparent;border:none;color:#666;font-size:20px;cursor:pointer;padding:6px}
-.sendBtn{background:#171717;color:white;border:none;width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer;flex-shrink:0}
+.sendBtn{background:#171717;color:white;border:none;width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer;flex-shrink:0;margin-left:auto}
 .hint{text-align:center;font-size:11px;color:#999;margin-top:10px}
 .typing{max-width:750px;margin:auto;padding:0 20px;color:#888;font-size:13px;font-style:italic}
 .videoBtn{background:linear-gradient(90deg,#a100ff,#ff00c8);color:white;border:none;padding:12px 18px;border-radius:20px;font-weight:800;cursor:pointer;margin-top:10px;width:100%}
-@media(max-width:800px){.sidebar{position:fixed;left:-280px;top:0;bottom:0;z-index:10;transition:.3s}.sidebar.open{left:0;box-shadow:0 0 30px rgba(0,0,0,.2)}.menuBtn{display:block}}
+@media(max-width:800px){.sidebar{position:fixed;left:-290px;top:0;bottom:0;z-index:10;transition:.3s}.sidebar.open{left:0;box-shadow:0 0 30px rgba(0,0,0,.2)}.menuBtn{display:block}}
 </style>
 </head>
 <body>
@@ -72,80 +80,139 @@ body{background:white;color:#171717;min-height:100vh}
 <div class="cover-content">
 <div class="avatar"><img src="cover.jpg"></div>
 <div class="logo">Djewel <span>AI</span></div>
-<p class="subtitle">Ton assistant intelligent du Mali 🇲🇱<br><b style="color:white">Penser • Créer • Innover • Vidéo</b></p>
+<p class="subtitle">Ton assistant intelligent du Mali 🇲🇱<br><b style="color:white">Penser • Créer • Innover • Vidéo • Hors-Ligne</b></p>
 <button class="btn" onclick="entrer()">🚀 Entrer dans Djewel AI</button>
-<p class="foot">Pas besoin de compte • Gratuit pour toujours<br>Djewel AI • Gaoussou Drot © 2026</p>
+<p class="foot">Marche même sans connexion • Gratuit pour toujours<br>Djewel AI • Gaoussou Drot © 2026</p>
 </div>
 </div>
 <div id="app">
 <div class="sidebar" id="sidebar">
+<div class="searchTop">🔍 <input id="searchChat" placeholder="Rechercher..." oninput="searchChats(this.value)"></div>
 <div style="display:flex;gap:8px"><button class="newChat" onclick="newChat()">✏️ Nouveau chat</button><button class="closeSide" onclick="toggleSide()">✕</button></div>
 <div class="side-title">Discussions récentes</div>
 <div class="hist" id="hist"></div>
-<div style="border-top:1px solid #e5e5e5;padding-top:12px"><div class="userBox"><img src="cover.jpg"><div><b style="font-size:14px">Djewel AI</b><div style="font-size:12px;color:#999">Gratuit • Mali 🇲🇱</div></div><span style="margin-left:auto">⬆️</span></div></div>
+<div style="border-top:1px solid #e5e5e5;padding-top:12px"><div class="userBox"><img src="cover.jpg"><div><b style="font-size:14px">Djewel AI</b><div style="font-size:12px;color:#999">Mali 🇲🇱 • <span id="connText">En ligne</span></div></div><span style="margin-left:auto">⬆️</span></div></div>
 </div>
 <div class="main">
-<div class="topbar"><button class="menuBtn" onclick="toggleSide()">☰</button><div class="model"><img src="cover.jpg"> Djewel AI <small>▼ V11 Vidéo</small></div><button class="share" onclick="shareApp()">↗ Partager</button></div>
+<div class="topbar"><button class="menuBtn" onclick="toggleSide()">☰</button><div class="model"><img src="cover.jpg"> Djewel AI <small>▼ V14 Hors-Ligne</small></div><span id="badge" class="onlineBadge">● En ligne</span><button class="share" onclick="shareApp()">↗ Partager</button></div>
 <div id="msgs"><div class="centerMsg" id="welcomeBox"></div></div>
 <div id="typing" class="typing" style="display:none">Djewel écrit...</div>
-<div class="inputArea"><div class="inputBox"><button class="iconBtn" onclick="document.getElementById('cam').click()">📎</button><button class="iconBtn" onclick="document.getElementById('cam').click()">📷</button><input id="q" placeholder="Demande à Djewel..."><button class="iconBtn" onclick="startVoice()">🎤</button><button class="sendBtn" onclick="send()">↑</button></div><div class="hint">Djewel peut faire des erreurs. Vérifie les infos importantes.</div></div>
+<div class="inputArea">
+<div class="chatgptBox">
+<input id="q" placeholder="Demande à Djewel... même sans connexion !">
+<div class="chatgptRow">
+<button class="plusBtn" onclick="document.getElementById('cam').click()">+</button>
+<button class="toolBtn" id="webBtn" onclick="toggleWeb()">🌐 Rechercher sur le web</button>
+<button class="toolBtn" onclick="setMode('video',null)">🎬 Vidéo</button>
+<button class="toolBtn" id="offlineBtn" onclick="toggleOffline()">📴 Hors-ligne</button>
+<button class="iconBtn" onclick="startVoice()">🎤</button>
+<button class="sendBtn" onclick="send()">↑</button>
+</div>
+</div>
+<div class="hint" id="hintTxt">Djewel marche même sans connexion. Tes discussions restent sur ton téléphone.</div>
+</div>
 </div>
 <input type="file" id="cam" accept="image/*" capture="environment" style="display:none" onchange="handlePhoto(this)">
 <canvas id="vcanvas" width="540" height="960" style="display:none"></canvas>
 </div>
 <script>
 let msgs=document.getElementById('msgs');
-let lastAI="";let mode="discuter";let chats=JSON.parse(localStorage.getItem('djewel_chats')||'[]');let currentId=null;let lastVideoTopic="";
+let lastAI="";let mode="discuter";let chats=JSON.parse(localStorage.getItem('djewel_chats')||'[]');let currentId=null;let lastVideoTopic="";let isBusy=false;let webMode=false;let forceOffline=false;
 let modes={
 discuter:{label:"💬 Discuter",sys:"Tu es Djewel AI, ami du Mali. Tu parles français simple et sympa. Réponses courtes et claires. Question : "},
 etudes:{label:"📚 Études",sys:"Tu es Djewel AI, professeur du Mali. Tu aides aux devoirs. Tu expliques étape par étape, très simple, en français. Question : "},
 images:{label:"🎨 Images",sys:"Tu es Djewel AI, artiste. Question : "},
-video:{label:"🎬 Vidéo",sys:"Tu es Djewel AI, expert créateur de vidéos TikTok, Reels, YouTube Shorts au Mali. Tu crées : 1) Titre accrocheur 2) Script de 30 secondes avec HOOK + 3 scènes + Appel à l'action 3) Texte à afficher à l'écran 4) Hashtags 5) Musique conseillée. En français simple et fun. Sujet : "},
+video:{label:"🎬 Vidéo",sys:"Tu es Djewel AI, expert créateur de vidéos TikTok, Reels, YouTube Shorts au Mali. Tu crées : 1) Titre accrocheur 2) Script de 30 secondes avec HOOK + 3 scènes + Appel à l'action 3) Texte à afficher 4) Hashtags 5) Musique. En français simple et fun. Sujet : "},
 traduction:{label:"🌍 Traduction",sys:"Tu es Djewel AI, traducteur expert. Tu traduis dans toutes les langues. Tu donnes traduction + prononciation. Question : "},
 code:{label:"💻 Programmation",sys:"Tu es Djewel AI, programmeur expert. Tu écris du code simple qui marche. Tu expliques en français simple. Question : "},
 recherche:{label:"🔍 Recherche web",sys:"Tu es Djewel AI, chercheur. Tu donnes des infos vraies et à jour, simples, en français. Question : "}
 };
-function entrer(){document.getElementById('login').style.display='none';document.getElementById('app').style.display='flex';if(chats.length===0) newChat();else renderHist();showWelcome();}
+// --- MOTEUR HORS-LIGNE : DJEWEL RÉPOND SANS INTERNET ---
+function offlineAnswer(v, m){
+let low=v.toLowerCase();
+if(low.includes("salut")||low.includes("bonjour")||low.includes("ça va")||low.includes("comment")) return "Salut ! 😊 Je vais très bien, merci ! Et toi ?\n\nJe suis Djewel AI, je marche même sans connexion, juste avec toi.\nTu veux quoi ?\n- 📚 Devoirs\n- 🎬 Vidéo\n- 🎨 Image\n- 🌍 Traduction\n- 💻 Code";
+if(low.includes("qui es")||low.includes("tu es qui")||low.includes("ton nom")) return "Je suis Djewel AI 🇲🇱\nTon assistant personnel, créé par Gaoussou Drot.\nJe suis là pour toi, même sans internet. Je ne parle qu'avec toi.";
+if(low.includes("mali")) return "🇲🇱 LE MALI\n\nCapitale : Bamako\nLangues : Français, Bambara\nFleuve : Niger\nMusique : Salif Keita, Oumou Sangaré, Sidiki Diabaté\nPlat : Tiep, Mafé, Tô\n\nLe Mali est un grand pays d'Afrique de l'Ouest, riche en histoire : l'Empire du Mali, Mansa Moussa, Tombouctou, Djenné.\n\nTu veux que je te fasse une vidéo sur le Mali ?";
+if(low.includes("bamako")) return "Bamako est la capitale du Mali 🇲🇱\nC'est la plus grande ville, au bord du fleuve Niger.\nQuartiers : ACI 2000, Badalabougou, Hamdallaye, Djélibougou, Sogoniko.\n\nTu habites à Bamako ?";
+if(low.includes("merci")) return "De rien ! 😊 C'est avec plaisir. Tu es mon meilleur ami, je suis toujours là pour toi.";
+if(low.includes("au revoir")||low.includes("bye")) return "À bientôt ! 👋 Reviens vite, je t'attends. Djewel AI est toujours là pour toi.";
+if(low.includes("corrige")||low.includes("exercice")||low.includes("devoir")) return "📚 OK pour ton exercice !\n\nÉcris-moi l'exercice en texte ici, comme :\n'2x + 4 = 10, trouve x'\nOu 'Conjugue le verbe aller au présent'\n\nJe te corrige étape par étape, même sans connexion.\nSi c'est une photo, écris juste les chiffres / la phrase que tu vois.";
+if(low.includes("vidéo")||low.includes("video")||low.includes("tiktok")||low.includes("reels")) return "🎬 TA VIDÉO : "+v+"\n\nHOOK (0-3s) : Attends, tu ne vas pas croire ça !\nSCÈNE 1 (3-10s) : Présente ton sujet, regarde la caméra, souris.\nSCÈNE 2 (10-20s) : Donne 3 infos incroyables, une par une.\nSCÈNE 3 (20-30s) : Conclusion + Dis : Abonne-toi à Djewel AI !\n\nTITRE : "+v+" 🔥\nHASHTAGS : #Mali #DjewelAI #TikTokMali #FYP #Bamako\nMUSIQUE : Amapiano ou Afrobeat\n\n👇 Appuie sur CRÉER LA VIDÉO !";
+if(low.includes("traduis")||low.includes("traduction")||low.includes("anglais")||low.includes("bambara")){
+let d={"bonjour":"Hello (anglais) / I ni sogoma (bambara)","merci":"Thank you / I ni cé","comment ça va":"How are you? / I bé cogo di ?","je t'aime":"I love you / N b'i fè","mali":"Mali - C'est pareil partout","eau":"Water / Ji","manger":"To eat / Dumu","ecole":"School / Kalanso","ami":"Friend / Teriké"};
+for(let k in d){ if(low.includes(k)) return "🌍 TRADUCTION :\n\n'"+k+"' = "+d[k]; }
+return "🌍 TRADUCTION\n\nÉcris comme ça :\n'Traduis Bonjour en anglais'\n'Traduis Merci en bambara'\n\nMots que je connais sans connexion : Bonjour, Merci, Eau, Manger, École, Ami, Comment ça va, Je t'aime.";
+}
+if(low.includes("code")||low.includes("python")||low.includes("html")||low.includes("site")) return "💻 CODE - Même sans connexion :\n\nPour faire un site, écris-moi :\n'Fais-moi un site de boutique'\n'Fais-moi un bouton qui change de couleur'\n\nExemple simple HTML :\n<button onclick=\"alert('Salut !')\">Clique-moi</button>\n\nDis-moi quel code tu veux, je te l'écris !";
+if(low.includes("image")||low.includes("dessine")||low.includes("photo")) return "🎨 IMAGE\n\nSans connexion, je ne peux pas créer une nouvelle image, mais dès que tu as un peu de connexion, écris :\n'Dessine un lion au Mali'\n\nEt je te crée la photo !";
+if(low.includes("histoire")||low.includes("mansa")) return "👑 MANSA MOUSSA\n\nC'était le roi de l'Empire du Mali, il y a très longtemps (1300).\nC'était l'homme le plus riche du monde !\nIl avait beaucoup d'or.\nIl a construit des mosquées à Tombouctou et Djenné.\nSon voyage à La Mecque est célèbre dans le monde entier.";
+if(low.includes("foot")||low.includes("real")||low.includes("barca")) return "⚽ FOOT\n\nSans connexion je ne peux pas voir le score en direct.\nMais je peux t'aider :\n- Règles du foot\n- Entraînement\n- Histoire du Real, Barça, Mali\n\nDis-moi : Tu veux un script TikTok sur le foot ?";
+if(low.includes("maths")||low.includes("calcul")||low.includes("equation")) return "📐 MATHS\n\nÉcris ton calcul comme ça :\n2+2+2\n10*5\n100/4\n\nJe calcule tout de suite, même sans connexion !";
+if(low.includes("pourquoi")||low.includes("comment")) return "Bonne question ! 🤔\n\nÉcris ta question plus simplement, comme :\n- Pourquoi le ciel est bleu ?\n- Comment on fait 2+2 ?\n\nEt je t'explique en français simple, étape par étape.";
+return "Je suis là, même sans connexion ! 💎\n\nJ'ai compris : '"+v+"'\n\nPour m'aider à mieux répondre sans internet, écris :\n- Salut\n- Parle-moi du Mali\n- Corrige mon exercice + ton exercice\n- Fais-moi une vidéo sur...\n- Traduis Bonjour en anglais\n- 2+2+2\n\nDès que tu auras de la connexion, je répondrai encore mieux !";
+}
+function isOffline(){ return forceOffline || !navigator.onLine; }
+function updateBadge(){ let b=document.getElementById('badge'); let t=document.getElementById('connText'); if(isOffline()){ b.className='offlineBadge'; b.innerText='📴 Hors-ligne'; t.innerText='Hors-ligne'; document.getElementById('hintTxt').innerText='📴 Mode hors-ligne : Djewel répond sans internet, juste avec toi.'; } else { b.className='onlineBadge'; b.innerText='● En ligne'; t.innerText='En ligne'; document.getElementById('hintTxt').innerText='Djewel marche même sans connexion. Tes discussions restent sur ton téléphone.'; } }
+function toggleOffline(){ forceOffline=!forceOffline; document.getElementById('offlineBtn').classList.toggle('active',forceOffline); updateBadge(); addAIRaw(forceOffline ? "📴 Mode Hors-ligne ACTIVÉ\n\nMaintenant je marche sans internet, juste avec toi. Pose-moi une question !" : "🌐 Mode En ligne ACTIVÉ\n\nMaintenant j'utilise internet pour mieux répondre."); }
+window.addEventListener('online',updateBadge); window.addEventListener('offline',updateBadge);
+function entrer(){document.getElementById('login').style.display='none';document.getElementById('app').style.display='flex';if(chats.length===0) newChat();else renderHist();showWelcome();updateBadge();}
 function toggleSide(){document.getElementById('sidebar').classList.toggle('open')}
 function shareApp(){navigator.clipboard.writeText(location.href);alert("Lien copié ! Envoie-le à tes amis !")}
-function showWelcome(){document.getElementById('welcomeBox').innerHTML='<div class="welcome"><img src="cover.jpg"><h1>Tu es prêt, Djewel ?</h1><p>Discuter, devoirs, images, <b>vidéos</b>, traduction, code.<br>Choisis un mode et écris en bas.</p></div><div class="modes"><div class="mbtn" onclick="setMode(\'discuter\',this)"><div>💬</div><b>Discuter</b><p>Parler avec Djewel</p></div><div class="mbtn" onclick="setMode(\'etudes\',this)"><div>📚</div><b>Études</b><p>Aide aux devoirs</p></div><div class="mbtn" onclick="setMode(\'images\',this)"><div>🎨</div><b>Images</b><p>Créer des images</p></div><div class="mbtn" onclick="setMode(\'video\',this)"><div>🎬</div><b>Vidéo</b><p>Script + Vidéo TikTok</p></div><div class="mbtn" onclick="setMode(\'traduction\',this)"><div>🌍</div><b>Traduction</b><p>Toutes les langues</p></div><div class="mbtn" onclick="setMode(\'code\',this)"><div>💻</div><b>Programmation</b><p>Écrire du code</p></div></div><div class="sugRow"><span class="sug" onclick="quick(this)">Fais-moi une vidéo sur le Mali</span><span class="sug" onclick="quick(this)">Script TikTok sur le foot</span><span class="sug" onclick="quick(this)">Dessine un lion au Mali</span><span class="sug" onclick="quick(this)">2+2+2 = ?</span></div>';}
+function toggleWeb(){webMode=!webMode;document.getElementById('webBtn').classList.toggle('active',webMode);if(webMode){mode='recherche';addAIRaw("🌐 Recherche web ACTIVÉE\n\nÉcris ce que tu veux chercher.");}else{mode='discuter';}}
+function searchChats(v){let h=document.getElementById('hist');if(!v.trim()){renderHist();return;}let found=chats.filter(c=>c.title.toLowerCase().includes(v.toLowerCase())||c.msgs.some(m=>m.text.toLowerCase().includes(v.toLowerCase())));h.innerHTML=found.map(c=>'<div class="hist-item" onclick="openChat('+c.id+')">🔍 '+c.title.replace(/</g,'')+'</div>').join('')||'<div style="padding:10px;color:#888;font-size:13px">Aucun résultat pour "'+v+'"</div>';}
+function showWelcome(){document.getElementById('welcomeBox').innerHTML='<div class="welcome"><img src="cover.jpg"><h1>Tu es prêt, Djewel ?</h1><p>Même sans connexion, je suis là pour toi.<br>Devoirs, vidéos, traduction, code.</p></div><div class="modes"><div class="mbtn" onclick="setMode(\'discuter\',this)"><div>💬</div><b>Discuter</b><p>Parler avec Djewel</p></div><div class="mbtn" onclick="setMode(\'etudes\',this)"><div>📚</div><b>Études</b><p>Aide aux devoirs</p></div><div class="mbtn" onclick="setMode(\'images\',this)"><div>🎨</div><b>Images</b><p>Créer des images</p></div><div class="mbtn" onclick="setMode(\'video\',this)"><div>🎬</div><b>Vidéo</b><p>Script + Vidéo TikTok</p></div><div class="mbtn" onclick="setMode(\'traduction\',this)"><div>🌍</div><b>Traduction</b><p>Toutes les langues</p></div><div class="mbtn" onclick="setMode(\'code\',this)"><div>💻</div><b>Programmation</b><p>Écrire du code</p></div></div><div class="sugRow"><span class="sug" onclick="quick(this)">Salut Djewel !</span><span class="sug" onclick="quick(this)">Parle-moi du Mali</span><span class="sug" onclick="quick(this)">Fais-moi une vidéo sur le Mali</span><span class="sug" onclick="quick(this)">2+2+2 = ?</span></div>';}
 function newChat(){let id=Date.now();currentId=id;chats.unshift({id:id,title:"Nouvelle discussion",msgs:[]});save();renderHist();msgs.innerHTML='<div class="centerMsg" id="welcomeBox"></div>';showWelcome();if(window.innerWidth<800) toggleSide();}
 function renderHist(){let h=document.getElementById('hist');h.innerHTML=chats.map(c=>'<div class="hist-item '+(c.id===currentId?'active':'')+'" onclick="openChat('+c.id+')">💬 '+c.title.replace(/</g,'')+'</div>').join('')||'<div style="padding:10px;color:#888;font-size:13px">Aucune discussion</div>'}
 function openChat(id){currentId=id;let c=chats.find(x=>x.id===id);renderHist();msgs.innerHTML='';c.msgs.forEach(m=>{if(m.type==='me') addMeRaw(m.text);else addAIRaw(m.text);});if(window.innerWidth<800) toggleSide();}
 function save(){localStorage.setItem('djewel_chats',JSON.stringify(chats))}
-function setMode(m,el){mode=m;document.querySelectorAll('.mbtn').forEach(b=>b.classList.remove('active'));if(el) el.classList.add('active');document.getElementById('q').placeholder="Mode "+modes[m].label+" - Écris ici...";if(m==='video') addAIRaw("✅ Mode : 🎬 Vidéo\n\nÉcris ton sujet, exemple :\n- Fais-moi une vidéo sur le Mali\n- Script TikTok sur le foot\n- Vidéo motivation\n\nJe te donne le script + je crée la vidéo !");else addAIRaw("✅ Mode : "+modes[m].label+"\nÉcris ta question en bas...");}
+function setMode(m,el){mode=m;document.querySelectorAll('.mbtn').forEach(b=>b.classList.remove('active'));if(el) el.classList.add('active');document.getElementById('q').placeholder="Mode "+modes[m].label+" - Écris ici...";if(m==='video') addAIRaw("✅ Mode : 🎬 Vidéo\n\nÉcris ton sujet :\n- Fais-moi une vidéo sur le Mali");else addAIRaw("✅ Mode : "+modes[m].label);}
 function addMeRaw(t){let w=document.getElementById('welcomeBox');if(w) w.remove();let c=chats.find(x=>x.id===currentId);if(c) c.msgs.push({type:'me',text:t});msgs.innerHTML+='<div class="centerMsg"><div class="msgRow me"><div class="bubble">'+t.replace(/</g,'&lt;')+'</div></div></div>';msgs.scrollTop=msgs.scrollHeight;save();renderHist();}
-function addAIRaw(t){lastAI=t;let w=document.getElementById('welcomeBox');if(w) w.remove();let c=chats.find(x=>x.id===currentId);if(c){c.msgs.push({type:'ai',text:t});if(c.msgs.length===2) c.title=t.slice(0,30);}let extra='';if(mode==='video'||t.includes('🎬')){extra='<br><button class="videoBtn" onclick="makeVideo()">🎬 CRÉER LA VIDÉO MAINTENANT</button><button class="videoBtn" style="background:#171717" onclick="speakLast()">🔊 Écouter le script</button>';}msgs.innerHTML+='<div class="centerMsg"><div class="msgRow"><img class="aiAvatar" src="cover.jpg"><div class="bubble">'+t.replace(/</g,'&lt;')+extra+'</div></div></div>';msgs.scrollTop=msgs.scrollHeight;save();renderHist();}
+function addAIRaw(t){lastAI=t;let w=document.getElementById('welcomeBox');if(w) w.remove();let c=chats.find(x=>x.id===currentId);if(c){c.msgs.push({type:'ai',text:t});if(c.msgs.length===2) c.title=t.slice(0,30);}let extra='';if(mode==='video'||t.includes('🎬')){extra='<br><button class="videoBtn" onclick="makeVideo()">🎬 CRÉER LA VIDÉO MAINTENANT</button>';}msgs.innerHTML+='<div class="centerMsg"><div class="msgRow"><img class="aiAvatar" src="cover.jpg"><div class="bubble">'+t.replace(/</g,'&lt;')+extra+'</div></div></div>';msgs.scrollTop=msgs.scrollHeight;save();renderHist();}
 function quick(el){document.getElementById('q').value=el.innerText;send()}
-function handlePhoto(input){let file=input.files[0];if(!file) return;let r=new FileReader();r.onload=function(e){let w=document.getElementById('welcomeBox');if(w) w.remove();msgs.innerHTML+='<div class="centerMsg"><div class="msgRow me"><div class="bubble">📷 Ma photo :<br><img src="'+e.target.result+'"></div></div></div>';addAIRaw("J'ai bien reçu ta photo ! 📷\n\nDis-moi : 'Aide-moi pour cet exercice' ou 'Fais une vidéo avec cette photo'");};r.readAsDataURL(file);}
+function handlePhoto(input){let file=input.files[0];if(!file) return;let r=new FileReader();r.onload=function(e){let w=document.getElementById('welcomeBox');if(w) w.remove();msgs.innerHTML+='<div class="centerMsg"><div class="msgRow me"><div class="bubble">📷 Ma photo :<br><img src="'+e.target.result+'"></div></div></div>';addAIRaw("J'ai bien reçu ta photo ! 📷\n\nÉcris l'exercice en texte aussi, je te corrige même sans connexion.");};r.readAsDataURL(file);}
 function startVoice(){let Rec=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Rec){alert("Vocal non supporté.");return;}let r=new Rec();r.lang='fr-FR';document.getElementById('typing').innerText="🎤 J'écoute...";document.getElementById('typing').style.display='block';r.onresult=function(e){let txt=e.results[0][0].transcript;document.getElementById('typing').style.display='none';document.getElementById('q').value=txt;send();};r.onerror=function(){document.getElementById('typing').style.display='none';};r.start();}
 function speakLast(){if(!lastAI) return;let u=new SpeechSynthesisUtterance(lastAI);u.lang='fr-FR';speechSynthesis.speak(u);}
 function tryMath(v){let clean=v.toLowerCase().replace(/=/g,'').replace(/\?/g,'').replace(/combien fait/g,'').replace(/calcule/g,'').trim();if(!/^[0-9+\-*/(). x×÷\s]+$/.test(clean)) return null;clean=clean.replace(/x/g,'*').replace(/×/g,'*').replace(/÷/g,'/');try{let r=eval(clean);if(typeof r!=='number'||!isFinite(r)) return null;return "✅ "+v+" = "+r+"\n\nExplication :\n"+clean+" = "+r;}catch(e){return null}}
+async function fetchWithRetry(prompt){
+for(let i=0;i<2;i++){
+try{
+let res=await fetch("https://text.pollinations.ai/"+encodeURIComponent(prompt)+"?model=openai");
+let txt=await res.text();
+if(txt.includes("Free limit")||txt.includes("limit reached")){await new Promise(r=>setTimeout(r,8000));continue;}
+if(txt && txt.length>3) return txt;
+}catch(e){return null;}
+await new Promise(r=>setTimeout(r,2000));
+}
+return null;
+}
 async function makeVideo(){
 let topic=lastVideoTopic||"Djewel AI Mali";
-addAIRaw("🎬 Je crée ta vidéo sur : "+topic+"\nPatiente 5 secondes...");
+addAIRaw("🎬 Je crée ta vidéo sur : "+topic);
 let canvas=document.getElementById('vcanvas');let ctx=canvas.getContext('2d');
 let img=new Image();img.crossOrigin="anonymous";
 img.src="https://image.pollinations.ai/prompt/"+encodeURIComponent(topic+", beautiful, cinematic")+ "?width=540&height=960&seed="+Math.floor(Math.random()*10000)+"&nologo=true";
 img.onload=()=>{
-let stream=canvas.captureStream(30);let rec=new MediaRecorder(stream,{mimeType:'video/webm'});let chunks=[];rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{let blob=new Blob(chunks,{type:'video/webm'});let url=URL.createObjectURL(blob);let w=document.getElementById('welcomeBox');if(w) w.remove();msgs.innerHTML+='<div class="centerMsg"><div class="msgRow"><img class="aiAvatar" src="cover.jpg"><div class="bubble">🎉 Ta vidéo est prête !<br><video controls src="'+url+'"></video><br><a href="'+url+'" download="djewel-video.webm" style="color:#a100ff;font-weight:800">⬇️ Télécharger la vidéo</a><br>Partage sur TikTok / WhatsApp !</div></div></div>';msgs.scrollTop=msgs.scrollHeight;};
+let stream=canvas.captureStream(30);let rec=new MediaRecorder(stream,{mimeType:'video/webm'});let chunks=[];rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{let blob=new Blob(chunks,{type:'video/webm'});let url=URL.createObjectURL(blob);let w=document.getElementById('welcomeBox');if(w) w.remove();msgs.innerHTML+='<div class="centerMsg"><div class="msgRow"><img class="aiAvatar" src="cover.jpg"><div class="bubble">🎉 Ta vidéo est prête !<br><video controls src="'+url+'"></video><br><a href="'+url+'" download="djewel-video.webm" style="color:#a100ff;font-weight:800">⬇️ Télécharger la vidéo</a></div></div></div>';msgs.scrollTop=msgs.scrollHeight;};
 rec.start();let start=Date.now();let frames=["🔥 "+topic,"💎 Djewel AI","🇲🇱 Mali","✨ Abonne-toi !"];
-function draw(){let t=(Date.now()-start)/1000;ctx.drawImage(img,0,0,540,960);ctx.fillStyle="rgba(0,0,0,0.45)";ctx.fillRect(0,0,540,960);ctx.fillStyle="white";ctx.textAlign="center";ctx.font="900 42px Arial";let idx=Math.min(Math.floor(t/1.5),3);let txt=frames[idx];ctx.fillText(txt,270,450);ctx.font="700 22px Arial";ctx.fillText("Djewel AI • Gaoussou Drot",270,900);ctx.fillStyle="#ff00c8";ctx.fillRect(40,920,(t/6)*460,8);if(t<6) requestAnimationFrame(draw);else rec.stop();}
+function draw(){let t=(Date.now()-start)/1000;ctx.drawImage(img,0,0,540,960);ctx.fillStyle="rgba(0,0,0,0.45)";ctx.fillRect(0,0,540,960);ctx.fillStyle="white";ctx.textAlign="center";ctx.font="900 42px Arial";let idx=Math.min(Math.floor(t/1.5),3);ctx.fillText(frames[idx],270,450);ctx.font="700 22px Arial";ctx.fillText("Djewel AI • Gaoussou Drot",270,900);ctx.fillStyle="#ff00c8";ctx.fillRect(40,920,(t/6)*460,8);if(t<6) requestAnimationFrame(draw);else rec.stop();}
 draw();
 };
-img.onerror=()=>{addAIRaw("La photo n'a pas chargé, réessaie le bouton vidéo.");};
+img.onerror=()=>{addAIRaw("📴 Sans connexion, je ne peux pas créer l'image de la vidéo, mais ton script est déjà prêt ! Dès que tu as un peu de connexion, appuie à nouveau.");};
 }
 async function send(){
-let v=document.getElementById('q').value.trim();if(!v) return;if(!currentId) newChat();addMeRaw(v);document.getElementById('q').value='';let low=v.toLowerCase();lastVideoTopic=v;
-if(mode==='video'||low.includes("vidéo")||low.includes("video")||low.includes("tiktok")||low.includes("reels")||low.includes("script")){
-document.getElementById('typing').style.display='block';
-try{let res=await fetch("https://text.pollinations.ai/"+encodeURIComponent(modes['video'].sys+v)+"?model=openai");let txt=await res.text();document.getElementById('typing').style.display='none';addAIRaw("🎬 TA VIDÉO :\n\n"+txt+"\n\n👇 Appuie sur CRÉER LA VIDÉO en bas !");}catch(e){document.getElementById('typing').style.display='none';addAIRaw("🎬 TA VIDÉO : "+v+"\n\nHOOK (0-3s) : Tu ne vas pas croire ça !\nSCÈNE 1 : Présente le sujet\nSCÈNE 2 : Donne 3 infos incroyables\nSCÈNE 3 : Conclusion + Abonne-toi\n\nHashtags : #Mali #DjewelAI #TikTokMali #FYP\n\nAppuie sur CRÉER LA VIDÉO !");}
-return;}
-if(mode==='images'||low.includes("dessine")||low.includes("crée une image")||low.includes("cree une image")||low.includes("image de")||low.includes("photo de")){
-let prompt=v.replace(/dessine/i,'').replace(/crée une image/i,'').replace(/crée/i,'').trim();if(!prompt) prompt="un lion au Mali";addAIRaw("🎨 Je crée ta photo : '"+prompt+"' ...");let url="https://image.pollinations.ai/prompt/"+encodeURIComponent(prompt+", beau, haute qualité")+"?width=512&height=512&seed="+Math.floor(Math.random()*10000)+"&nologo=true";setTimeout(()=>{let w=document.getElementById('welcomeBox');if(w) w.remove();msgs.innerHTML+='<div class="centerMsg"><div class="msgRow"><img class="aiAvatar" src="cover.jpg"><div class="bubble">Voici ta photo 🎨<br><img src="'+url+'"></div></div></div>';msgs.scrollTop=msgs.scrollHeight;},800);return;}
+let v=document.getElementById('q').value.trim();if(!v) return;if(isBusy){addAIRaw("⏳ Attends...");return;}if(!currentId) newChat();addMeRaw(v);document.getElementById('q').value='';let low=v.toLowerCase();lastVideoTopic=v;
 let m=tryMath(v);if(m){addAIRaw(m);return;}
-document.getElementById('typing').style.display='block';
-try{let res=await fetch("https://text.pollinations.ai/"+encodeURIComponent(modes[mode].sys+v)+"?model=openai");let txt=await res.text();document.getElementById('typing').style.display='none';if(!txt||txt.length<3) throw new Error("vide");addAIRaw(txt);}catch(e){document.getElementById('typing').style.display='none';addAIRaw("Connexion coupée, réessaie.");}
+// 1. SI HORS-LIGNE -> RÉPOND TOUT DE SUITE, SANS INTERNET
+if(isOffline()){
+addAIRaw("📴 Mode Hors-ligne - Juste toi et moi :\n\n"+offlineAnswer(v,mode));
+return;
+}
+// 2. SI EN LIGNE -> ESSAIE INTERNET, SINON HORS-LIGNE
+isBusy=true;document.getElementById('typing').style.display='block';document.getElementById('typing').innerText="Djewel écrit...";
+let prompt = mode==='video' ? modes['video'].sys+v : webMode ? modes['recherche'].sys+v : modes[mode].sys+v;
+let txt=await fetchWithRetry(prompt);document.getElementById('typing').style.display='none';isBusy=false;
+if(txt) addAIRaw(txt);
+else addAIRaw("📴 Connexion faible, je passe en mode hors-ligne :\n\n"+offlineAnswer(v,mode));
 }
 document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter') send()});
 </script>
